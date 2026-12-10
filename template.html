@@ -32,7 +32,7 @@
 html{-webkit-text-size-adjust:100%}
 body{
   margin:0; background:var(--cream); color:var(--ink);
-  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Segoe UI",Roboto,sans-serif;
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR","Segoe UI",Roboto,sans-serif;
   font-size:15px; line-height:1.6; letter-spacing:-.012em;
   padding-bottom:calc(26px + env(safe-area-inset-bottom));
   overflow-x:hidden;
@@ -279,6 +279,8 @@ a{color:inherit}
   max-width:88vw; text-align:center;
 }
 .toast.show{opacity:1; transform:translate(-50%,0)}
+.toast.top{bottom:auto; top:calc(58px + env(safe-area-inset-top)); transform:translate(-50%,-12px)}
+.toast.top.show{transform:translate(-50%,0)}
 .hidden{display:none !important}
 </style>
 </head>
@@ -287,7 +289,7 @@ a{color:inherit}
   <header class="hero">
     <p class="eyebrow"><span>@twoai_mom</span><span class="dot"></span><span>책육아 가이드</span></p>
     <h1>한글·영어 <b>책 고르기</b>부터<br>독서록까지, 한 화면에</h1>
-    <p class="sub">6세부터 초등까지, 집에서 실제로 읽은 책만 골랐어요.<br>영어책은 AR BookFinder에서 지수와 퀴즈번호를 직접 확인했습니다.</p>
+    <p class="sub">6세~초등, 집에서 실제로 읽은 책만 골랐어요.<br>영어책 AR 지수·퀴즈번호는 BookFinder에서 직접 확인했습니다.</p>
     <div class="stats">
       <span class="stat">한글도서 <b id="s-ko">0</b>권</span>
       <span class="stat">영어도서 <b id="s-en">0</b>권</span>
@@ -322,7 +324,8 @@ a{color:inherit}
   <section id="view-en" class="hidden">
     <div class="th">
       <h2><span class="em">🔤</span><span class="num">영어도서</span> · AR 지수</h2>
-      <p>AR 지수는 0점대부터 4점대까지. 퀴즈번호를 눌러 복사한 뒤 AR에서 바로 검색하세요.</p>
+      <p>AR 0점대부터 4점대까지. 퀴즈번호를 눌러 복사하면 AR에서 바로 찾을 수 있어요.</p>
+      <p style="margin-top:5px; font-size:11.4px; line-height:1.55">BL=난이도 · LG=유아~초1 · MG=초등중학년 · 점=AR 포인트<br>‘AR에서 보기’는 처음 한 번 Parent/Student를 고르면 열려요.</p>
       <a class="guide-link" href="https://www.arbookfind.com" target="_blank" rel="noopener">
         🔎 AR BookFinder에서 직접 확인하기 <span class="ar">↗</span>
       </a>
@@ -416,7 +419,7 @@ a{color:inherit}
         <label>지은이 (선택)</label>
         <input type="text" id="ad-author" placeholder="지은이">
       </div>
-      <div class="field" id="ad-ar-wrap">
+      <div class="field hidden" id="ad-ar-wrap">
         <label>AR 지수 (선택)</label>
         <input type="text" id="ad-bl" inputmode="decimal" placeholder="예) 2.4">
       </div>
@@ -474,7 +477,9 @@ const today = () => { const d=new Date(); return d.getFullYear()+'-'+String(d.ge
 const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let toastT = null;
 function toast(msg){
-  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  const t = $('#toast'); t.textContent = msg;
+  t.classList.toggle('top', document.body.classList.contains('lock'));
+  t.classList.add('show');
   clearTimeout(toastT); toastT = setTimeout(()=>t.classList.remove('show'), 1900);
 }
 const AGE = { u:'6~7세', e12:'초1~2', e34:'초3+' };
@@ -482,6 +487,8 @@ const TOPIC = { c:'창작·전래', s:'과학·지식', p:'인물·사회' };
 const BAND = { '0':'AR 0점대', '1':'AR 1점대', '2':'AR 2점대', '3':'AR 3점대', '4':'AR 4점대' };
 const AGO = { u:'6~7세', e12:'초1~2', e34:'초3+' };
 
+const nz = s => (s || '').toLowerCase().replace(/^the /, '').replace(/[^a-z0-9]/g, '');
+const seriesOf = b => (b.series && b.series !== b.author && nz(b.series) !== nz(b.title)) ? b.series : '';
 function recOf(id){ return S.recs.find(r => r.bid === id); }
 function stars(n){ return '★★★★★'.slice(0, n) + '☆☆☆☆☆'.slice(0, 5-n); }
 
@@ -582,7 +589,7 @@ function renderEn(){
         <span class="badge ar${b.band}">AR ${b.bl}</span>
         <div class="ctitle">
           <h3>${esc(b.title)}</h3>
-          <p class="sub">${esc(b.author)}${b.series?` · ${esc(b.series)}`:''}</p>
+          <p class="sub">${esc(b.author)}${seriesOf(b)?` · ${esc(seriesOf(b))} 시리즈`:''}</p>
         </div>
       </div>
       <p class="why">${esc(b.why)}</p>
@@ -594,7 +601,6 @@ function renderEn(){
         <button class="copybtn" data-copy="${esc(b.quiz)}">📋 복사</button>
       </div>
       <div class="tags">
-        ${b.series ? `<span class="tag">${esc(b.series)}</span>` : ''}
         <a class="tag" href="${esc(b.ar)}" target="_blank" rel="noopener">🔎 AR에서 보기</a>
         ${r ? `<span class="tag hi">읽음 · ${stars(r.rating)}</span>` : ''}
       </div>
@@ -686,8 +692,13 @@ $('#ad-kind').addEventListener('click', e => {
   const b = e.target.closest('[data-k]'); if(!b) return;
   addKind = b.dataset.k;
   $$('#ad-kind button').forEach(x => x.classList.toggle('on', x.dataset.k === addKind));
-  $('#ad-quiz-wrap').classList.toggle('hidden', addKind !== 'en');
+  toggleArFields();
 });
+function toggleArFields(){
+  const en = addKind === 'en';
+  $('#ad-quiz-wrap').classList.toggle('hidden', !en);
+  $('#ad-ar-wrap').classList.toggle('hidden', !en);
+}
 $('#ad-stars').addEventListener('click', e => {
   const b = e.target.closest('[data-r]'); if(!b) return;
   addRating = +b.dataset.r; paintStars('#ad-stars', addRating);
@@ -695,7 +706,7 @@ $('#ad-stars').addEventListener('click', e => {
 $('#btn-add').addEventListener('click', () => {
   addKind='ko'; addRating=0;
   $$('#ad-kind button').forEach(x => x.classList.toggle('on', x.dataset.k==='ko'));
-  $('#ad-quiz-wrap').classList.add('hidden');
+  toggleArFields();
   $('#ad-title').value=''; $('#ad-author').value=''; $('#ad-bl').value=''; $('#ad-quiz').value='';
   $('#ad-note').value=''; $('#ad-date').value = today();
   paintStars('#ad-stars', 0);
@@ -722,7 +733,11 @@ $('#ad-save').addEventListener('click', () => {
   setTab('log'); toast('독서록에 추가했어요');
 });
 
-function openSheetEl(sel){ $(sel).classList.add('open'); document.body.classList.add('lock'); }
+function openSheetEl(sel){
+  $(sel).classList.add('open'); document.body.classList.add('lock');
+  const tt = $('#toast');
+  if (tt.classList.contains('show')) { tt.classList.remove('show'); tt.classList.add('top'); void tt.offsetWidth; tt.classList.add('show'); }
+}
 function closeSheetEl(sel){ $(sel).classList.remove('open'); document.body.classList.remove('lock'); }
 $$('.sheet').forEach(sh => sh.addEventListener('click', e => { if(e.target === sh) closeSheetEl('#'+sh.id); }));
 
@@ -803,7 +818,7 @@ $('#log-body').addEventListener('click', e => {
 function editManual(r){
   addKind = r.kind; addRating = r.rating || 0;
   $$('#ad-kind button').forEach(x => x.classList.toggle('on', x.dataset.k === addKind));
-  $('#ad-quiz-wrap').classList.toggle('hidden', addKind !== 'en');
+  toggleArFields();
   $('#ad-title').value = r.title; $('#ad-author').value = r.author || '';
   $('#ad-bl').value = r.bl || ''; $('#ad-quiz').value = r.quiz || '';
   $('#ad-note').value = r.note || ''; $('#ad-date').value = r.date || today();

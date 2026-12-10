@@ -2,35 +2,59 @@
 
 @twoai_mom 의 한글·영어도서 추천 + AR 지수·퀴즈번호 + 독서록 웹앱(PWA).
 
-- **한글도서 40권** — 6~7세 / 초1~2 / 초3+ × 창작·전래 / 과학·지식 / 인물·사회
-- **영어도서 60권** — AR 0점대 ~ 4점대, BL·AR Quiz No.·IL·AR Pts 포함
-- **내 독서록** — 별점·날짜·한 줄 소감, 직접 책 추가, JSON 백업/복원 (기기 localStorage)
+| 탭 | 내용 |
+|---|---|
+| 📚 한글도서 | **42권** · 6~7세 / 초1~2 / 초3+ × 창작·전래 / 과학·지식 / 인물·사회 · 독후활동지 배지 13권 |
+| 🔤 영어도서 (AR) | **60권** · AR 0점대 8 / 1점대 13 / 2점대 13 / 3점대 12 / **4점대 14** · BL·AR Quiz No.·IL·AR Pts |
+| ✍️ 내 독서록 | 별점·날짜·한 줄 소감, 직접 책 추가, 이번 달/누적/찜 통계, JSON 백업·복원 |
 
 ## 배포
 
-정적 파일만으로 동작합니다. GitHub Pages 기준:
+정적 파일만으로 동작합니다.
 
 ```bash
-gh repo create hellobaniel-boop/kids-reading-log --public --source=. --push
+# 1) 저장소 만들기 (Pickle GitHub 연결에는 저장소 생성 권한이 없어 403이 납니다.
+#    GitHub 웹에서 hellobaniel-boop/kids-reading-log 를 public으로 만들거나,
+#    GitHub App 설치에 'Repository creation' 권한을 추가한 뒤 아래를 실행하세요.)
+git remote add origin https://github.com/hellobaniel-boop/kids-reading-log.git
+git branch -M main && git push -u origin main
+
+# 2) GitHub Pages 켜기
 gh api -X POST repos/hellobaniel-boop/kids-reading-log/pages \
-  -f 'source[branch]=main' -f 'source[path]=/' || true
+  -f 'source[branch]=main' -f 'source[path]=/'
 ```
 
 주소: `https://hellobaniel-boop.github.io/kids-reading-log/`
 
-휴대폰에서 열고 **홈 화면에 추가**하면 앱처럼 설치됩니다(iOS: 사파리 공유 → 홈 화면에 추가 / 안드로이드: 크롬 ⋮ → 홈 화면에 추가).
+휴대폰에서 열고 **홈 화면에 추가**하면 앱처럼 설치됩니다.
+(iOS 사파리: 공유 → 홈 화면에 추가 / 안드로이드 크롬: ⋮ → 홈 화면에 추가)
 
 ## 책 고치기 · 추가하기
 
 `data/ko.json`, `data/en.json` 을 고친 뒤:
 
 ```bash
-python3 build.py      # template.html + data → index.html
-python3 make_icons.py # 아이콘 다시 만들기 (필요할 때만)
+python3 build.py        # template.html + data → index.html
+python3 make_icons.py   # 아이콘 다시 만들기 (필요할 때만)
 ```
 
-## AR 지수 출처
+## 검증 기록
 
-모든 영어도서의 Book Level(BL)·AR Quiz No.·Interest Level(IL)·AR Points는
-Renaissance **AR BookFinder**(`arbookfind.com`)에서 2026-12-10에 직접 조회한 값입니다.
-카드의 `🔎 AR에서 보기` 링크가 해당 책의 AR 상세 페이지로 연결됩니다.
+- `test/dom_test.js` — 실제 index.html 의 앱 JS를 미니 DOM에서 실행: **31개 항목 통과**
+  (렌더 수, 구간·연령·주제 필터, 퀴즈번호 복사, 찜, 독서록 저장/새로고침 유지, 직접 추가, 삭제)
+- `test/visual_test.py` — 실제 Chromium 390×844 모바일 뷰포트: **27개 항목 통과**
+  (가로 스크롤 없음, 탭 전환, AR 필터, 클립보드 값, 시트 저장, 새로고침 후 유지, 백업 파일 다운로드, 콘솔 에러 0)
+  · `CHROME_PATH` 환경변수에 Chrome for Testing 실행 파일을 지정하면 돌아갑니다.
+  ```bash
+  CHROME_PATH=/path/to/chrome-headless-shell python3 test/visual_test.py
+  ```
+- 스크린샷: `screenshots/01~11`
+
+## 출처
+
+- **영어도서**: Renaissance **AR BookFinder**(`arbookfind.com`)에서 2026-12-10 직접 조회한
+  Book Level(BL)·AR Quiz No.·Interest Level(IL)·AR Points. 추측값 없음.
+  카드의 `🔎 AR에서 보기`가 그 책의 AR 상세 페이지(`/BookDetail/{id}`)로 연결됩니다.
+- **한글도서**: 알라딘 검색으로 제목·지은이·출판사를 확인했고, 판매지수·리뷰수로 인기도를 확인했습니다.
+- **독후활동지**: 예스24 독서지도안(`yes24.com/Mall/School/ReadingGuidance`)에서 책별 제공 여부와
+  학년 구분을 확인해 배지로 표시했습니다. PDF를 복제해 넣지 않고 해당 페이지로 링크만 겁니다.

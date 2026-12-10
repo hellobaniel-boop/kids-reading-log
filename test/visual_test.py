@@ -59,7 +59,7 @@ def main():
         ok("가로 스크롤 없음", page.evaluate("document.documentElement.scrollWidth <= window.innerWidth"),
            page.evaluate("document.documentElement.scrollWidth + '/' + window.innerWidth"))
         ok("한글 카드 42", page.locator("#ko-cards .card").count() == 42, page.locator("#ko-cards .card").count())
-        ok("영어 카드 60", page.locator("#en-cards .card").count() == 60, page.locator("#en-cards .card").count())
+        ok("영어 카드 75", page.locator("#en-cards .card").count() == 75, page.locator("#en-cards .card").count())
         ok("탭 3개", page.locator(".tab").count() == 3)
         ok("히어로 카운터", page.locator("#s-ko").inner_text() == "42")
         ok("상단 부제 사실 문구", "엄마표 책육아 맘들이 검증한 필독서" in page.locator(".hero p.sub").inner_text(),
@@ -82,6 +82,17 @@ def main():
         # 카드 하나가 화면 안에 들어오는지
         box = page.locator("#ko-cards .card").first.bounding_box()
         ok("카드 폭이 화면 안", box and box["width"] <= 390, box)
+
+        print("── 카드별 전자책 검색 링크")
+        ek = page.eval_on_selector_all(
+            "#ko-cards .eklink", "els => els.map(e => e.getAttribute('href') + '|' + e.getAttribute('target'))")
+        ok("한글 카드마다 전자책 검색 42개", len(ek) == 42, len(ek))
+        ok("경기도서관 도서명 검색 URL",
+           all(s.startswith("https://ebook.library.kr/search?keyword=") and "searchType=title" in s for s in ek))
+        ok("전자책 검색은 새 창", all(s.endswith("|_blank") for s in ek))
+        ok("첫 카드 검색어에 책 제목", "keyword=%EA%B5%AC%EB%A6%84%EB%B9%B5" in ek[0], ek[0])
+        bb = page.locator("#ko-cards .eklink").first.bounding_box()
+        ok("전자책 검색 버튼 화면 안", bb and bb["x"] >= 0 and bb["x"] + bb["width"] <= 390, bb)
         page.evaluate("window.scrollTo(0, 560)")
         page.wait_for_timeout(250)
         page.screenshot(path=os.path.join(SHOTS, "02-ko-cards.png"))
@@ -107,6 +118,25 @@ def main():
         page.evaluate("window.scrollTo(0,0)")
         page.wait_for_timeout(200)
         page.screenshot(path=os.path.join(SHOTS, "03-en-top.png"))
+        print("── 무료 e북 바로 읽기(영어)")
+        page.click('#band-chips [data-band="free"]')
+        page.wait_for_timeout(300)
+        ok("무료 e북 칩 = 15권", page.locator("#en-cards .card").count() == 15, page.locator("#en-cards .card").count())
+        free_links = page.eval_on_selector_all(
+            "#en-cards .readbtn", "els => els.map(e => e.getAttribute('href') + '|' + e.getAttribute('target'))")
+        ok("무료 e북 직링크 15개", len(free_links) == 15, len(free_links))
+        ok("Unite for Literacy 1:1 주소",
+           all("uniteforliteracy.com/unite/" in s and "BookId=" in s for s in free_links), free_links[:2])
+        ok("새 창으로 열림", all(s.endswith("|_blank") for s in free_links))
+        ok("가짜 AR 수치 없음", "AR null" not in page.locator("#en-cards").inner_text()
+           and "undefined" not in page.locator("#en-cards").inner_text())
+        ok("한국어 낭독 표시", page.locator("#en-cards").inner_text().count("한국어 낭독") >= 9,
+           page.locator("#en-cards").inner_text().count("한국어 낭독"))
+        page.screenshot(path=os.path.join(SHOTS, "12-en-free.png"))
+        page.locator("#en-cards .card").first.screenshot(path=os.path.join(SHOTS, "13-card-free.png"))
+        page.click('#band-chips [data-band="all"]')
+        page.wait_for_timeout(250)
+
         page.evaluate("window.scrollTo(0, 520)")
         page.wait_for_timeout(250)
         page.screenshot(path=os.path.join(SHOTS, "04-en-cards.png"))

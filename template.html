@@ -114,6 +114,33 @@ a{color:inherit}
 .ebook .ar{font-size:9px; opacity:.6; margin-left:auto}
 .ebook-note{margin:7px 0 0; font-size:10.8px; color:var(--ink-mute); font-weight:600; line-height:1.55}
 
+/* 카드 안 전자책 검색 */
+.eklink{
+  display:flex; align-items:center; justify-content:center; gap:5px; margin-top:8px;
+  text-decoration:none; font-size:11.6px; font-weight:800; letter-spacing:-.02em;
+  color:var(--sage-deep); background:var(--sage-soft); border:1px solid rgba(126,155,124,.32);
+  border-radius:10px; padding:8px 10px; min-height:38px; line-height:1.4; text-align:center;
+}
+.eklink:active{transform:scale(.99); background:#DCE7D6}
+.eklink .ar{font-size:9.5px; opacity:.65}
+
+/* 무료 e북 카드 */
+.badge.free{background:linear-gradient(90deg,#E6EEE1,#F7E6B8); color:#4F6B4E}
+.lvl{
+  font-size:10.2px; font-weight:800; padding:3px 7px; border-radius:7px; flex:none; margin-top:3px;
+  background:var(--cream2); color:var(--wood-deep); white-space:nowrap;
+}
+.freerow{background:#F7FAF4; border-color:rgba(126,155,124,.22)}
+.freerow .qno b{font-size:12.6px}
+.readbtn{
+  display:flex; align-items:center; justify-content:center; gap:6px; margin-top:9px;
+  text-decoration:none; background:var(--sage-deep); color:#fff; border-radius:12px;
+  padding:11px 10px; min-height:44px; font-size:12.8px; font-weight:800; letter-spacing:-.02em;
+  box-shadow:0 4px 12px rgba(79,107,78,.22);
+}
+.readbtn:active{transform:scale(.99)}
+.readbtn .ar{font-size:10px; opacity:.75}
+
 /* ---------- filters ---------- */
 .tools{padding:13px 0 0}
 .chips{
@@ -327,7 +354,7 @@ a{color:inherit}
         <a class="ebook" href="https://www.nlcy.go.kr/NLCY/main/index.do" target="_blank" rel="noopener" id="eb-nlcy">📖 국립어린이청소년도서관 무료 전자책 <span class="ar">↗</span></a>
         <a class="ebook" href="https://ebook.library.kr/" target="_blank" rel="noopener" id="eb-gg">🏛️ 경기도서관 무료 전자책 <span class="ar">↗</span></a>
       </div>
-      <p class="ebook-note">전자책은 두 곳 모두 무료 회원가입 후 볼 수 있어요. (경기도서관은 경기도민 인증 필요)</p>
+      <p class="ebook-note">카드의 <b>📖 전자책 검색</b>을 누르면 그 책 제목으로 경기도서관 전자책을 바로 찾아요.<br>전자책은 두 곳 모두 무료 회원가입 후 볼 수 있어요. (경기도서관은 경기도민 인증 필요)</p>
     </div>
     <div class="tools">
       <div class="chips" id="age-chips"></div>
@@ -341,7 +368,7 @@ a{color:inherit}
   <section id="view-en" class="hidden">
     <div class="th">
       <h2><span class="em">🔤</span><span class="num">영어도서</span> · AR 지수</h2>
-      <p>AR 0점대부터 4점대까지. 퀴즈번호를 눌러 복사하면 AR에서 바로 찾을 수 있어요.</p>
+      <p>AR 0점대부터 4점대 60권 + 가입 없이 바로 읽는 무료 e북 15권. 퀴즈번호를 눌러 복사하면 AR에서 바로 찾을 수 있어요.</p>
       <p style="margin-top:5px; font-size:11.4px; line-height:1.55">BL=난이도 · LG=유아~초1 · MG=초등중학년 · 점=AR 포인트<br>‘AR에서 보기’는 처음 한 번 Parent/Student를 고르면 열려요.</p>
       <a class="guide-link" href="https://www.arbookfind.com" target="_blank" rel="noopener">
         🔎 AR BookFinder에서 직접 확인하기 <span class="ar">↗</span>
@@ -350,7 +377,7 @@ a{color:inherit}
         <a class="ebook" href="https://www.uniteforliteracy.com/" target="_blank" rel="noopener" id="eb-unite">📘 Unite for Literacy<br>무료 e북(무가입) <span class="ar">↗</span></a>
         <a class="ebook" href="https://www.oxfordowl.co.uk/for-home/library-page" target="_blank" rel="noopener" id="eb-owl">🦉 Oxford Owl<br>무료 e북(ORT) <span class="ar">↗</span></a>
       </div>
-      <p class="ebook-note">Unite for Literacy는 가입 없이 바로, Oxford Owl은 무료 회원가입 후 읽을 수 있어요.</p>
+      <p class="ebook-note">‘무료 e북’ 칩을 고르면 15권이 나와요. 카드의 <b>📘 무료 e북 바로 읽기</b>를 누르면 가입 없이 책이 열리고, 9권은 한국어 낭독도 고를 수 있어요. (Oxford Owl은 무료 회원가입 후)</p>
     </div>
     <div class="tools">
       <div class="chips" id="band-chips"></div>
@@ -570,6 +597,7 @@ function renderKo(){
         <button class="act fav${fav?' on':''}" data-fav="${b.id}" aria-label="찜">${fav?'💛':'🤍'}</button>
         <button class="act ${r?'done':'primary'}" data-rec="${b.id}">${r?'✏️ 독서록 수정':'✍️ 읽었어요 · 독서록'}</button>
       </div>
+      <a class="eklink" href="https://ebook.library.kr/search?keyword=${encodeURIComponent(b.title)}&searchType=title" target="_blank" rel="noopener">📖 전자책 검색 <span class="ar">경기도서관 ↗</span></a>
     </article>`;
   }).join('') || `<div class="empty"><span class="big">📚</span>이 조합에는 아직 책이 없어요.<br>다른 연령이나 주제를 골라 보세요.</div>`;
 }
@@ -578,7 +606,7 @@ function renderKo(){
 let enBand = 'all', enSort = 'ar';
 function renderEnChips(){
   const list = BOOKS.filter(b => b.kind==='en');
-  const bands = [['all','전체'],['0','0점대'],['1','1점대'],['2','2점대'],['3','3점대'],['4','4점대']];
+  const bands = [['all','전체'],['free','무료 e북'],['0','0점대'],['1','1점대'],['2','2점대'],['3','3점대'],['4','4점대']];
   $('#band-chips').innerHTML = bands.map(([v,l]) =>
     `<button class="chip" data-band="${v}" aria-pressed="${enBand===v}">${l}<span class="n">${v==='all'?list.length:list.filter(b=>b.band===v).length}</span></button>`
   ).join('');
@@ -600,12 +628,51 @@ function renderEn(){
   renderEnChips();
   let list = BOOKS.filter(b => b.kind==='en' && (enBand==='all' || b.band===enBand));
   if(enSort==='fav') list = list.filter(b => S.wishes[b.id]);
-  list.sort((a,b) => enSort==='arup' ? parseFloat(b.bl)-parseFloat(a.bl) : parseFloat(a.bl)-parseFloat(b.bl));
+  const blOf = b => (b.free || b.bl == null || b.bl === '') ? null : parseFloat(b.bl);
+  list.sort((a,b) => {
+    const ka = blOf(a), kb = blOf(b);
+    if(ka === null && kb === null) return String(a.title).localeCompare(String(b.title));
+    if(ka === null) return 1;
+    if(kb === null) return -1;
+    return enSort==='arup' ? kb - ka : ka - kb;
+  });
   $('#en-note').textContent = enSort==='fav'
     ? `찜한 영어책 ${list.length}권`
-    : `${list.length}권 · AR 낮은 지수부터`;
+    : enBand==='free'
+      ? `무료 e북 ${list.length}권 · 가입 없이 바로 읽기`
+      : `${list.length}권 · AR 낮은 지수부터 (무료 e북은 맨 뒤)`;
   $('#en-cards').innerHTML = list.map(b => {
     const r = recOf(b.id), fav = !!S.wishes[b.id];
+    const acts = `<div class="acts">
+        <button class="act fav${fav?' on':''}" data-fav="${b.id}" aria-label="찜">${fav?'💛':'🤍'}</button>
+        <button class="act ${r?'done':'primary'}" data-rec="${b.id}">${r?'✏️ 독서록 수정':'✍️ 읽었어요 · 독서록'}</button>
+      </div>`;
+    if(b.free){
+      return `<article class="card${r?' done':''}">
+      <div class="ctop">
+        <span class="badge free">무료 e북</span>
+        <span class="lvl">${esc(b.level)}</span>
+        <div class="ctitle">
+          <h3>${esc(b.title)}</h3>
+          <p class="sub">${esc(b.author)} · Unite for Literacy</p>
+        </div>
+      </div>
+      <p class="why">${esc(b.why)}</p>
+      <div class="quizrow freerow">
+        <div class="qmeta">
+          <div class="qno"><b>${esc(b.pages)}쪽</b> · 가입 없이 바로 읽기</div>
+          <div class="qline">영어 낭독${b.kor?' · 한국어 낭독 고를 수 있어요':''} · AR 지수 없음</div>
+        </div>
+      </div>
+      <a class="readbtn" href="${esc(b.url)}" target="_blank" rel="noopener">📘 무료 e북 바로 읽기 <span class="ar">↗</span></a>
+      <div class="tags">
+        <span class="tag hi">${esc(b.level)}</span>
+        ${b.kor ? '<span class="tag gd">🇰🇷 한국어 낭독</span>' : ''}
+        ${r ? `<span class="tag hi">읽음 · ${stars(r.rating)}</span>` : ''}
+      </div>
+      ${acts}
+    </article>`;
+    }
     return `<article class="card${r?' done':''}">
       <div class="ctop">
         <span class="badge ar${b.band}">AR ${b.bl}</span>
@@ -626,10 +693,7 @@ function renderEn(){
         <a class="tag" href="${esc(b.ar)}" target="_blank" rel="noopener">🔎 AR에서 보기</a>
         ${r ? `<span class="tag hi">읽음 · ${stars(r.rating)}</span>` : ''}
       </div>
-      <div class="acts">
-        <button class="act fav${fav?' on':''}" data-fav="${b.id}" aria-label="찜">${fav?'💛':'🤍'}</button>
-        <button class="act ${r?'done':'primary'}" data-rec="${b.id}">${r?'✏️ 독서록 수정':'✍️ 읽었어요 · 독서록'}</button>
-      </div>
+      ${acts}
     </article>`;
   }).join('') || `<div class="empty"><span class="big">🔤</span>${enSort==='fav'?'아직 찜한 영어책이 없어요.<br>카드의 🤍를 눌러 담아 보세요.':'이 구간에는 아직 책이 없어요.'}</div>`;
 }
@@ -674,7 +738,9 @@ function openSheet(id){
   const r = recOf(id) || {};
   sheetRating = r.rating || 0;
   $('#sh-title').textContent = r.rid ? '독서록 수정' : '독서록 쓰기';
-  $('#sh-sub').textContent = b.title + ' · ' + (b.kind==='en' ? 'AR '+b.bl+' / Quiz '+b.quiz : b.author);
+  $('#sh-sub').textContent = b.title + ' · ' + (b.kind==='en'
+    ? (b.free ? `무료 e북 · ${b.level}` : 'AR '+b.bl+' / Quiz '+b.quiz)
+    : b.author);
   paintStars('#sh-stars', sheetRating);
   $('#sh-date').value = r.date || today();
   $('#sh-note').value = r.note || '';
@@ -789,8 +855,8 @@ function renderLog(){
     const wl = BOOKS.filter(b => S.wishes[b.id]);
     body.innerHTML = wl.length ? `<p class="result-note">찜한 책 ${wl.length}권 · 카드를 눌러 독서록을 쓸 수 있어요</p>` + wl.map(b => `
       <div class="rec" data-open="${b.id}" style="cursor:pointer">
-        <div class="rt"><h3>${esc(b.title)}</h3><span class="stars">${b.kind==='en'?'AR '+esc(b.bl):''}</span></div>
-        <p class="rsub">${esc(b.author)}${b.kind==='en'?' · Quiz '+esc(b.quiz):''}</p>
+        <div class="rt"><h3>${esc(b.title)}</h3><span class="stars">${b.kind==='en'?(b.free?'무료 e북':'AR '+esc(b.bl)):''}</span></div>
+        <p class="rsub">${esc(b.author)}${b.kind==='en'&&!b.free?' · Quiz '+esc(b.quiz):''}</p>
       </div>`).join('')
       : `<div class="empty"><span class="big">💛</span>아직 찜한 책이 없어요.<br>추천 카드의 🤍를 눌러 담아 보세요.</div>`;
     return;

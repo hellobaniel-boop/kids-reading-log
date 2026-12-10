@@ -137,10 +137,20 @@ console.log('── 1. 초기 렌더');
 run({});
 ok('한글 카드 42장', (get('#ko-cards').innerHTML.match(/<article class="card/g) || []).length === 42,
   (get('#ko-cards').innerHTML.match(/<article class="card/g) || []).length + '장');
-ok('영어 카드 60장', (get('#en-cards').innerHTML.match(/<article class="card/g) || []).length === 60,
+ok('영어 카드 75장(AR 60 + 무료 e북 15)', (get('#en-cards').innerHTML.match(/<article class="card/g) || []).length === 75,
   (get('#en-cards').innerHTML.match(/<article class="card/g) || []).length + '장');
-ok('상단 카운터 42/60', get('#s-ko').textContent === '42' && get('#s-en').textContent === '60',
+ok('상단 카운터 42/75', get('#s-ko').textContent === '42' && get('#s-en').textContent === '75',
   get('#s-ko').textContent + '/' + get('#s-en').textContent);
+ok('한글 카드마다 전자책 검색 링크 42개',
+  (get('#ko-cards').innerHTML.match(/ebook\.library\.kr\/search\?keyword=/g) || []).length === 42,
+  (get('#ko-cards').innerHTML.match(/ebook\.library\.kr\/search\?keyword=/g) || []).length + '개');
+ok('전자책 검색에 책 제목 인코딩',
+  get('#ko-cards').innerHTML.includes('keyword=' + encodeURIComponent('구름빵') + '&searchType=title'));
+ok('무료 e북 15권 직링크',
+  (get('#en-cards').innerHTML.match(/무료 e북 바로 읽기/g) || []).length === 15,
+  (get('#en-cards').innerHTML.match(/무료 e북 바로 읽기/g) || []).length + '권');
+ok('무료 e북은 AR 수치 없음',
+  !/AR (null|undefined)/.test(get('#en-cards').innerHTML) && !get('#en-cards').innerHTML.includes('Quiz No. <b>null'));
 ok('AR 퀴즈번호 존재', get('#en-cards').innerHTML.includes('AR Quiz No.'));
 ok('지도안 배지 13개', (get('#ko-cards').innerHTML.match(/독후활동지 있음/g) || []).length === 13,
   (get('#ko-cards').innerHTML.match(/독후활동지 있음/g) || []).length + '개');
@@ -153,6 +163,10 @@ const b4 = (get('#en-cards').innerHTML.match(/<article class="card/g) || []).len
 ok('AR 4점대 = 14권', b4 === 14, b4 + '권');
 fireOn('#band-chips', { band: '0' });
 ok('AR 0점대 = 8권', (get('#en-cards').innerHTML.match(/<article class="card/g) || []).length === 8);
+fireOn('#band-chips', { band: 'all' });
+fireOn('#band-chips', { band: 'free' });
+const bf = (get('#en-cards').innerHTML.match(/<article class="card/g) || []).length;
+ok('무료 e북 칩 = 15권', bf === 15, bf + '권');
 fireOn('#band-chips', { band: 'all' });
 fireOn('#age-chips', { age: 'e34' });
 ok('한글 초3+ = 16권', (get('#ko-cards').innerHTML.match(/<article class="card/g) || []).length === 16,

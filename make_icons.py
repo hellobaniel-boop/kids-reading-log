@@ -1,100 +1,142 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""투아이 책육아 독서록 아이콘 생성 (192 / 512 / maskable-512 / apple-touch 180)."""
-import math, os
-from PIL import Image, ImageDraw, ImageFilter
+"""투아이 책육아 독서록 아이콘 생성 (192 / 512 / maskable-512 / apple-touch 180).
+
+원본 아트(책 세 권 + 연필 + 별, 크림색 타일 위)를 아이콘용 풀블리드 정사각형으로
+다듬어 리사이즈한다. 원본 타일의 둥근 모서리와 테두리 하이라이트/그림자는
+가장자리 색 복제(fill)로 지워서, 아이콘 자체의 마스크(iOS 스퀘어클·안드로이드
+적응형)와 겹쳐 보이지 않게 한다.
+
+사용법:
+    python3 make_icons.py [원본.png]
+    (기본값: /workspace/downloads/reading_icon_1_books.png)
+"""
+import os
+import sys
+
+import cv2
+import numpy as np
+from PIL import Image
 
 OUT = os.path.dirname(os.path.abspath(__file__))
-NOM, SS = 512, 8
-S = NOM * SS
+DEFAULT_SRC = "/workspace/downloads/reading_icon_1_books.png"
 
-CREAM   = (255, 250, 242)
-GLOW_TR = (251, 232, 201)
-GLOW_L  = (233, 240, 227)
-GREEN   = (79, 107, 78)
-GREEN_D = (62, 86, 61)
-PAGE    = (252, 243, 226)
-PAGE_L  = (255, 251, 240)
-EDGE    = (214, 190, 160)
-RIBBON  = (217, 106, 87)
-BUTTER  = (247, 230, 184)
-SHADOW  = (150, 115, 85)
+# 원본 1254x1254 안에서 크림 타일의 경계(측정값)
+PLATE = dict(left=93, top=77, right=1156, bottom=1160, radius=263)
+# 타일 안쪽으로 살짝 들어가 잘라낼 정사각형 (테두리 하이라이트·바닥 접지 그림자 제거)
+CROP = dict(x=100, y=90, size=1050)
+# 타일 테두리에서 이만큼 안쪽까지는 색을 늘려 덮는다(테두리 하이라이트·둥근 모서리 제거)
+INSET = 42
 
-def sc(v): return v * SS
 
-def background():
-    small = 256
-    img = Image.new("RGB", (small, small), CREAM)
-    d = ImageDraw.Draw(img, "RGBA")
-    for (cx, cy, r, col, a) in [(0.95, -0.05, 0.75, GLOW_TR, 170), (0.0, 0.15, 0.62, GLOW_L, 150), (0.5, 1.05, 0.7, (253, 241, 227), 160)]:
-        layer = Image.new("RGBA", (small, small), (0, 0, 0, 0))
-        dl = ImageDraw.Draw(layer)
-        R = r * small
-        dl.ellipse([cx*small-R, cy*small-R, cx*small+R, cy*small+R], fill=col + (a,))
-        layer = layer.filter(ImageFilter.GaussianBlur(small * 0.16))
-        img = Image.alpha_composite(img.convert("RGBA"), layer).convert("RGB")
-    return img.resize((S, S), Image.LANCZOS)
+def _round_rect_mask(w, h, rect, radius):
+    """rect=(x0,y0,x1,y1) 모서리 반경 radius 인 둥근 사각형 안쪽 = 255."""
+    x0, y0, x1, y1 = rect
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    cx = np.clip(xx, x0 + radius, x1 - radius)
+    cy = np.clip(yy, y0 + radius, y1 - radius)
+    d = np.sqrt((xx - cx) ** 2 + (yy - cy) ** 2)
+    return np.where(d <= radius, 255, 0).astype(np.uint8)
 
-def rounded(d, box, r, fill):
-    d.rounded_rectangle([sc(v) for v in box], radius=sc(r), fill=fill)
 
-def draw_book(size):
-    """표지(딥그린) + 크림 라벨 + 코랄 리본 — 작은 크기에서도 책으로 읽히게."""
-    img = background().resize((size, size), Image.LANCZOS).convert("RGBA")
-    k = size / NOM
-    def P(v): return v * k
-    CX, CY = NOM / 2, NOM / 2
-    W, H = 104, 132         # half width / half height of cover
+def _nearest_fill(img, mask):
+    """mask(255=채울 곳) 픽셀을 가장 가까운 유효 픽셀 색으로 채운다."""
+    valid = (mask == 0)
+    # distanceTransformWithLabels: 0 이 아닌 픽셀에서 가장 가까운 0 픽셀의 라벨을 준다
+    # → 거리를 잴 대상은 채울 곳(mask), 0 은 남길 픽셀(valid)
+    src_for_dt = np.where(valid, 0, 255).astype(np.uint8)
+    _, labels = cv2.distanceTransformWithLabels(
+        src_for_dt, cv2.DIST_L2, 5, labelType=cv2.DIST_LABEL_PIXEL
+    )
+    ys, xs = np.nonzero(valid)
+    lut = np.zeros((int(labels.max()) + 1, 2), dtype=np.int32)
+    lut[labels[ys, xs]] = np.stack([ys, xs], axis=1)
+    filled = img.copy()
+    my, mx = np.nonzero(mask)
+    src = lut[labels[my, mx]]
+    filled[my, mx] = img[src[:, 0], src[:, 1]]
+    return filled
 
-    # 그림자
-    sh = Image.new("RGBA", (size, size), (0, 0, 0, 0))
-    ds = ImageDraw.Draw(sh)
-    ds.rounded_rectangle([P(CX-W+8), P(CY+H-10), P(CX+W+10), P(CY+H+14)], radius=P(16), fill=SHADOW + (54,))
-    sh = sh.filter(ImageFilter.GaussianBlur(P(12)))
-    img = Image.alpha_composite(img, sh)
-    d = ImageDraw.Draw(img, "RGBA")
 
-    # 표지
-    d.rounded_rectangle([P(CX-W), P(CY-H), P(CX+W), P(CY+H)], radius=P(20), fill=GREEN)
-    # 책등
-    d.rounded_rectangle([P(CX-W), P(CY-H), P(CX-W+17), P(CY+H)], radius=P(20), fill=GREEN_D)
-    d.rectangle([P(CX-W+9), P(CY-H+10), P(CX-W+17), P(CY+H-10)], fill=GREEN_D)
-    # 리본 (위로 삐죽)
-    d.polygon([(P(CX+46), P(CY-H-16)), (P(CX+74), P(CY-H-16)), (P(CX+74), P(CY-H+34)),
-               (P(CX+60), P(CY-H+20)), (P(CX+46), P(CY-H+34))], fill=RIBBON)
-    # 크림 라벨
-    d.rounded_rectangle([P(CX-52), P(CY-72), P(CX+52), P(CY+64)], radius=P(12), fill=PAGE_L)
-    # 라벨 위 글줄
-    for i, wd in enumerate([56, 64, 38]):
-        y = CY - 44 + i * 22
-        d.rounded_rectangle([P(CX-36), P(y), P(CX-36+wd), P(y+8)], radius=P(4), fill=PAGE if i == 2 else EDGE)
-    # 라벨 아래 하트
-    hx, hy, hs = CX, CY + 40, 16
-    def heart(cx, cy, s, fill):
-        r = s * 0.52
-        d.ellipse([P(cx-r), P(cy-r), P(cx), P(cy+r)], fill=fill)
-        d.ellipse([P(cx), P(cy-r), P(cx+r), P(cy+r)], fill=fill)
-        d.polygon([(P(cx-r*1.02), P(cy+r*0.2)), (P(cx+r*1.02), P(cy+r*0.2)), (P(cx), P(cy+r*1.55))], fill=fill)
-    heart(hx, hy, hs, RIBBON)
-    return img
+def clean_plate(src_bgr):
+    """원본에서 크림 타일 아트만 남겨 풀블리드 정사각형(RGB PIL)으로 만든다."""
+    x, y, s = CROP["x"], CROP["y"], CROP["size"]
+    crop = src_bgr[y:y + s, x:x + s].copy()
+
+    # 자르기 좌표계에서의 타일 사각형
+    k = INSET
+    rect = (
+        PLATE["left"] - x + k,
+        PLATE["top"] - y + k,
+        PLATE["right"] - x - k,
+        PLATE["bottom"] - y - k,
+    )
+    inside = _round_rect_mask(s, s, rect, PLATE["radius"] - k)
+    band = 255 - inside  # 바깥 전체 + 테두리 하이라이트 밴드
+    filled = _nearest_fill(crop, band)
+
+    # 채운 영역만 살짝 블러해 경계 단차를 없앤다
+    soft = cv2.GaussianBlur(filled, (0, 0), 4.0)
+    alpha = cv2.GaussianBlur(band.astype(np.float32) / 255.0, (0, 0), 5.0)[..., None]
+    out = filled.astype(np.float32) * (1 - alpha) + soft.astype(np.float32) * alpha
+    return Image.fromarray(cv2.cvtColor(out.clip(0, 255).astype(np.uint8), cv2.COLOR_BGR2RGB))
+
+
+def edge_pad(img, frac):
+    """가장자리 색을 바깥으로 늘려 여백을 만든다(마스커블 안전영역용)."""
+    w, h = img.size
+    pad = int(round(w * frac))
+    a = np.asarray(img)
+    big = cv2.copyMakeBorder(a, pad, pad, pad, pad, cv2.BORDER_REPLICATE)
+    # 늘린 여백이 띠처럼 보이지 않게 아주 약하게 블러
+    blur = cv2.GaussianBlur(big, (0, 0), pad * 0.35)
+    m = np.zeros(big.shape[:2], np.uint8)
+    m[pad:pad + h, pad:pad + w] = 255
+    m = cv2.GaussianBlur(m, (0, 0), pad * 0.25)[..., None].astype(np.float32) / 255.0
+    out = big.astype(np.float32) * m + blur.astype(np.float32) * (1 - m)
+    return Image.fromarray(out.clip(0, 255).astype(np.uint8))
+
 
 def save(img, name, size):
-    img.resize((size, size), Image.LANCZOS).convert("RGB").save(os.path.join(OUT, name), optimize=True)
-    print("wrote", name, size)
+    out = img.resize((size, size), Image.LANCZOS).convert("RGB")
+    # 256색 팔레트로 압축(아이콘 크기에서는 차이 거의 보이지 않고 용량은 1/3)
+    out = out.quantize(colors=256, method=Image.Quantize.FASTOCTREE,
+                       dither=Image.Dither.FLOYDSTEINBERG).convert("RGB")
+    out.save(os.path.join(OUT, name), optimize=True)
+    print("wrote", name, f"{size}x{size}", f"{os.path.getsize(os.path.join(OUT, name)) // 1024}KB")
+
+
+def polish(img):
+    """원본 아트의 미세한 그레인을 살짝 다듬는다."""
+    a = np.asarray(img)
+    return Image.fromarray(cv2.bilateralFilter(a, 7, 12, 7))
+
+
+def recenter(img, dy_frac=-0.039):
+    """책 뭉치의 세로 무게중심을 아이콘 중앙으로 올린다(아래로 처져 보이지 않게)."""
+    a = np.asarray(img)
+    h, w = a.shape[:2]
+    m = np.float32([[1, 0, 0], [0, 1, dy_frac * h]])
+    shifted = cv2.warpAffine(a, m, (w, h), flags=cv2.INTER_LANCZOS4,
+                             borderMode=cv2.BORDER_REPLICATE)
+    return Image.fromarray(shifted)
+
 
 def main():
-    any_icon = draw_book(1024)
-    save(any_icon, "icon-192.png", 192)
-    save(any_icon, "icon-512.png", 512)
-    save(any_icon, "apple-touch-icon.png", 180)
+    src_path = sys.argv[1] if len(sys.argv) > 1 else DEFAULT_SRC
+    src = cv2.imread(src_path)
+    if src is None:
+        raise SystemExit(f"원본을 열 수 없습니다: {src_path}")
 
-    # maskable: 축소 배치 (안전영역 80% 원 안)
-    small = draw_book(1024)
-    canvas = Image.new("RGB", (1024, 1024), CREAM)
-    inner = small.resize((760, 760), Image.LANCZOS)
-    canvas.paste(inner, (132, 132))
-    canvas.save(os.path.join(OUT, "icon-maskable-512.png"), optimize=True)
-    print("wrote icon-maskable-512.png")
+    master = recenter(polish(clean_plate(src)))
+    icon = edge_pad(master, 0.06)  # 아이콘 여백(책이 가장자리에 붙지 않게)
+    save(icon, "icon-192.png", 192)
+    save(icon, "icon-512.png", 512)
+    save(icon, "apple-touch-icon.png", 180)
+
+    # maskable: 내용을 75% 정도로 줄여 안드로이드 적응형 안전영역 확보
+    save(edge_pad(master, 0.13), "icon-maskable-512.png", 512)
+
 
 if __name__ == "__main__":
     main()

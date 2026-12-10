@@ -35,10 +35,12 @@ gh api -X POST repos/hellobaniel-boop/kids-reading-log/pages \
 
 ```bash
 python3 build.py        # template.html + data → index.html
-python3 make_icons.py   # 아이콘 다시 만들기 (필요할 때만)
+python3 make_icons.py   # 아이콘 다시 만들기 (필요할 때만, 원본 아트 경로를 인자로 넘길 수 있음)
 ```
 
-`index.html` 이나 `sw.js` 를 고쳐 이미 설치된 앱에 바로 반영하려면 `sw.js` 의 `CACHE` 버전을 올립니다(현재 `twoai-reading-v2`).
+아이콘은 `downloads/reading_icon_1_books.png`(책 세 권 + 연필 + 별 아트)에서 만듭니다. `make_icons.py` 가 크림 타일의 테두리·둥근 모서리를 지워 풀블리드 정사각형으로 다듬은 뒤 192 / 512 / 180 / maskable-512 로 저장합니다.
+
+`index.html` 이나 `sw.js` 를 고쳐 이미 설치된 앱에 바로 반영하려면 `sw.js` 의 `CACHE` 버전을 올립니다(현재 `twoai-reading-v3`).
 
 ## 검증 기록
 

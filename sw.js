@@ -1,5 +1,5 @@
 /* 투아이 책육아 독서록 — 오프라인 껍데기 캐시 */
-const CACHE = 'twoai-reading-v1';
+const CACHE = 'twoai-reading-v2';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', (e) => {

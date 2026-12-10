@@ -4,8 +4,8 @@
 
 | 탭 | 내용 |
 |---|---|
-| 📚 한글도서 | **42권** · 6~7세 / 초1~2 / 초3+ × 창작·전래 / 과학·지식 / 인물·사회 · 독후활동지 배지 13권 |
-| 🔤 영어도서 (AR) | **60권** · AR 0점대 8 / 1점대 13 / 2점대 13 / 3점대 12 / **4점대 14** · BL·AR Quiz No.·IL·AR Pts |
+| 📚 한글도서 | **42권** · 6~7세 / 초1~2 / 초3+ × 창작·전래 / 과학·지식 / 인물·사회 · 독후활동지 배지 13권 · **무료 전자책 바로가기**(국립어린이청소년도서관·경기도서관) |
+| 🔤 영어도서 (AR) | **60권** · AR 0점대 8 / 1점대 13 / 2점대 13 / 3점대 12 / **4점대 14** · BL·AR Quiz No.·IL·AR Pts · **무료 e북 바로가기**(Unite for Literacy·Oxford Owl) |
 | ✍️ 내 독서록 | 별점·날짜·한 줄 소감, 직접 책 추가, 이번 달/누적/찜 통계, JSON 백업·복원 |
 
 ## 배포
@@ -38,12 +38,14 @@ python3 build.py        # template.html + data → index.html
 python3 make_icons.py   # 아이콘 다시 만들기 (필요할 때만)
 ```
 
+`index.html` 이나 `sw.js` 를 고쳐 이미 설치된 앱에 바로 반영하려면 `sw.js` 의 `CACHE` 버전을 올립니다(현재 `twoai-reading-v2`).
+
 ## 검증 기록
 
 - `test/dom_test.js` — 실제 index.html 의 앱 JS를 미니 DOM에서 실행: **31개 항목 통과**
   (렌더 수, 구간·연령·주제 필터, 퀴즈번호 복사, 찜, 독서록 저장/새로고침 유지, 직접 추가, 삭제)
-- `test/visual_test.py` — 실제 Chromium 390×844 모바일 뷰포트: **27개 항목 통과**
-  (가로 스크롤 없음, 탭 전환, AR 필터, 클립보드 값, 시트 저장, 새로고침 후 유지, 백업 파일 다운로드, 콘솔 에러 0)
+- `test/visual_test.py` — 실제 Chromium 390×844 모바일 뷰포트: **37개 항목 통과**
+  (가로 스크롤 없음, 상단 문구, 무료 e북·전자책 링크 4개(주소·새창·화면 안), 탭 전환, AR 필터, 클립보드 값, 시트 저장, 새로고침 후 유지, 백업 파일 다운로드, 콘솔 에러 0)
   · `CHROME_PATH` 환경변수에 Chrome for Testing 실행 파일을 지정하면 돌아갑니다.
   ```bash
   CHROME_PATH=/path/to/chrome-headless-shell python3 test/visual_test.py
@@ -56,5 +58,11 @@ python3 make_icons.py   # 아이콘 다시 만들기 (필요할 때만)
   Book Level(BL)·AR Quiz No.·Interest Level(IL)·AR Points. 추측값 없음.
   카드의 `🔎 AR에서 보기`가 그 책의 AR 상세 페이지(`/BookDetail/{id}`)로 연결됩니다.
 - **한글도서**: 알라딘 검색으로 제목·지은이·출판사를 확인했고, 판매지수·리뷰수로 인기도를 확인했습니다.
+- **무료 전자책·e북 바로가기** (2026-12-10 링크 응답 확인)
+  - 국립어린이청소년도서관 `https://www.nlcy.go.kr/NLCY/main/index.do` — 통합회원(무료) 가입 후 이용. 기관 루트(`https://www.nlcy.go.kr/`)는 410 Gone 이라 하위 주소로 연결했습니다.
+  - 경기도서관 전자책 `https://ebook.library.kr/` — 무료 가입 + **경기도민 인증** 필요, 월 대출 권수 제한 있음.
+  - Unite for Literacy `https://www.uniteforliteracy.com/` — 가입 없이 무료 열람(원어민 낭독).
+  - Oxford Owl Free eBook Library `https://www.oxfordowl.co.uk/for-home/library-page` — 3~11세, 무료 회원가입/로그인 후 열람(ORT 포함).
+  - 저작권상 각 사이트 콘텐츠를 복제해 넣지 않고 공식 페이지로만 연결합니다.
 - **독후활동지**: 예스24 독서지도안(`yes24.com/Mall/School/ReadingGuidance`)에서 책별 제공 여부와
   학년 구분을 확인해 배지로 표시했습니다. PDF를 복제해 넣지 않고 해당 페이지로 링크만 겁니다.

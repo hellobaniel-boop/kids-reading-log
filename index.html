@@ -102,6 +102,18 @@ a{color:inherit}
 .guide-link:active{transform:scale(.99)}
 .guide-link .ar{font-size:10px; opacity:.8}
 
+/* 무료 e북 바로가기 */
+.ebooks{display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:7px}
+.ebook{
+  display:inline-flex; align-items:center; gap:5px; text-decoration:none;
+  font-size:11.2px; font-weight:800; letter-spacing:-.035em; color:var(--sage-deep);
+  background:#fff; border:1px solid rgba(126,155,124,.30); border-radius:10px;
+  padding:8px; min-height:42px; line-height:1.5; word-break:keep-all;
+}
+.ebook:active{transform:scale(.99); background:var(--sage-soft)}
+.ebook .ar{font-size:9px; opacity:.6; margin-left:auto}
+.ebook-note{margin:7px 0 0; font-size:10.8px; color:var(--ink-mute); font-weight:600; line-height:1.55}
+
 /* ---------- filters ---------- */
 .tools{padding:13px 0 0}
 .chips{
@@ -289,7 +301,7 @@ a{color:inherit}
   <header class="hero">
     <p class="eyebrow"><span>@twoai_mom</span><span class="dot"></span><span>책육아 가이드</span></p>
     <h1>한글·영어 <b>책 고르기</b>부터<br>독서록까지, 한 화면에</h1>
-    <p class="sub">6세~초등, 집에서 실제로 읽은 책만 골랐어요.<br>영어책 AR 지수·퀴즈번호는 BookFinder에서 직접 확인했습니다.</p>
+    <p class="sub">6세~초등, 엄마표 책육아 맘들이 검증한 필독서만 골랐어요.<br>영어책 AR 지수·퀴즈번호는 BookFinder에서 직접 확인했습니다.</p>
     <div class="stats">
       <span class="stat">한글도서 <b id="s-ko">0</b>권</span>
       <span class="stat">영어도서 <b id="s-en">0</b>권</span>
@@ -311,6 +323,11 @@ a{color:inherit}
       <a class="guide-link" href="https://www.yes24.com/Mall/School/ReadingGuidance" target="_blank" rel="noopener">
         📄 예스24 무료 독서지도안 바로가기 <span class="ar">↗</span>
       </a>
+      <div class="ebooks">
+        <a class="ebook" href="https://www.nlcy.go.kr/NLCY/main/index.do" target="_blank" rel="noopener" id="eb-nlcy">📖 국립어린이청소년도서관 무료 전자책 <span class="ar">↗</span></a>
+        <a class="ebook" href="https://ebook.library.kr/" target="_blank" rel="noopener" id="eb-gg">🏛️ 경기도서관 무료 전자책 <span class="ar">↗</span></a>
+      </div>
+      <p class="ebook-note">전자책은 두 곳 모두 무료 회원가입 후 볼 수 있어요. (경기도서관은 경기도민 인증 필요)</p>
     </div>
     <div class="tools">
       <div class="chips" id="age-chips"></div>
@@ -329,6 +346,11 @@ a{color:inherit}
       <a class="guide-link" href="https://www.arbookfind.com" target="_blank" rel="noopener">
         🔎 AR BookFinder에서 직접 확인하기 <span class="ar">↗</span>
       </a>
+      <div class="ebooks">
+        <a class="ebook" href="https://www.uniteforliteracy.com/" target="_blank" rel="noopener" id="eb-unite">📘 Unite for Literacy<br>무료 e북(무가입) <span class="ar">↗</span></a>
+        <a class="ebook" href="https://www.oxfordowl.co.uk/for-home/library-page" target="_blank" rel="noopener" id="eb-owl">🦉 Oxford Owl<br>무료 e북(ORT) <span class="ar">↗</span></a>
+      </div>
+      <p class="ebook-note">Unite for Literacy는 가입 없이 바로, Oxford Owl은 무료 회원가입 후 읽을 수 있어요.</p>
     </div>
     <div class="tools">
       <div class="chips" id="band-chips"></div>

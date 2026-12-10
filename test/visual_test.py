@@ -62,6 +62,21 @@ def main():
         ok("영어 카드 60", page.locator("#en-cards .card").count() == 60, page.locator("#en-cards .card").count())
         ok("탭 3개", page.locator(".tab").count() == 3)
         ok("히어로 카운터", page.locator("#s-ko").inner_text() == "42")
+        ok("상단 부제 사실 문구", "엄마표 책육아 맘들이 검증한 필독서" in page.locator(".hero p.sub").inner_text(),
+           page.locator(".hero p.sub").inner_text())
+
+        print("── 무료 e북 바로가기")
+        ko_ebooks = page.eval_on_selector_all(
+            "#view-ko .ebook", "els => els.map(e => e.textContent.trim() + '|' + e.getAttribute('href') + '|' + e.getAttribute('target'))")
+        ok("한글도서 e북 링크 2개", len(ko_ebooks) == 2, ko_ebooks)
+        ok("국립어린이청소년도서관 링크",
+           any("국립어린이청소년도서관" in s and "https://www.nlcy.go.kr/NLCY/main/index.do|_blank" in s for s in ko_ebooks), ko_ebooks)
+        ok("경기도서관 링크",
+           any("경기도서관" in s and "https://ebook.library.kr/|_blank" in s for s in ko_ebooks), ko_ebooks)
+        ok("한글 e북 이용 안내 문구", "회원가입" in page.locator("#view-ko .ebook-note").inner_text())
+        for eb in page.locator("#view-ko .ebook").all():
+            bb = eb.bounding_box()
+            ok("e북 버튼 화면 안", bb and bb["x"] >= 0 and bb["x"] + bb["width"] <= 390, bb)
         page.screenshot(path=os.path.join(SHOTS, "01-ko-top.png"))
 
         # 카드 하나가 화면 안에 들어오는지
@@ -81,6 +96,14 @@ def main():
         page.click('.tab[data-tab="en"]')
         page.wait_for_timeout(350)
         ok("영어 뷰 보임", page.locator("#view-en").is_visible() and not page.locator("#view-ko").is_visible())
+        en_ebooks = page.eval_on_selector_all(
+            "#view-en .ebook", "els => els.map(e => e.textContent.trim() + '|' + e.getAttribute('href') + '|' + e.getAttribute('target'))")
+        ok("영어도서 e북 링크 2개", len(en_ebooks) == 2, en_ebooks)
+        ok("Unite for Literacy 링크",
+           any("Unite for Literacy" in s and "https://www.uniteforliteracy.com/|_blank" in s for s in en_ebooks), en_ebooks)
+        ok("Oxford Owl 링크",
+           any("Oxford Owl" in s and "https://www.oxfordowl.co.uk/for-home/library-page|_blank" in s for s in en_ebooks), en_ebooks)
+
         page.evaluate("window.scrollTo(0,0)")
         page.wait_for_timeout(200)
         page.screenshot(path=os.path.join(SHOTS, "03-en-top.png"))

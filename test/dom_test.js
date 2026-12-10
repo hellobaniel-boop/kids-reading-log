@@ -135,11 +135,11 @@ const fireOn = (sel, datasetObj) => {
 
 console.log('── 1. 초기 렌더');
 run({});
-ok('한글 카드 42장', (get('#ko-cards').innerHTML.match(/<article class="card/g) || []).length === 42,
+ok('한글 카드 55장(추천 42 + 무료 e북 13)', (get('#ko-cards').innerHTML.match(/<article class="card/g) || []).length === 55,
   (get('#ko-cards').innerHTML.match(/<article class="card/g) || []).length + '장');
 ok('영어 카드 75장(AR 60 + 무료 e북 15)', (get('#en-cards').innerHTML.match(/<article class="card/g) || []).length === 75,
   (get('#en-cards').innerHTML.match(/<article class="card/g) || []).length + '장');
-ok('상단 카운터 42/75', get('#s-ko').textContent === '42' && get('#s-en').textContent === '75',
+ok('상단 카운터 55/75', get('#s-ko').textContent === '55' && get('#s-en').textContent === '75',
   get('#s-ko').textContent + '/' + get('#s-en').textContent);
 ok('한글 카드마다 전자책 검색 링크 42개',
   (get('#ko-cards').innerHTML.match(/ebook\.library\.kr\/search\?keyword=/g) || []).length === 42,
@@ -169,12 +169,23 @@ const bf = (get('#en-cards').innerHTML.match(/<article class="card/g) || []).len
 ok('무료 e북 칩 = 15권', bf === 15, bf + '권');
 fireOn('#band-chips', { band: 'all' });
 fireOn('#age-chips', { age: 'e34' });
-ok('한글 초3+ = 16권', (get('#ko-cards').innerHTML.match(/<article class="card/g) || []).length === 16,
+ok('한글 초3+ = 17권', (get('#ko-cards').innerHTML.match(/<article class="card/g) || []).length === 17,
  (get('#ko-cards').innerHTML.match(/<article class="card/g) || []).length + '권');
 fireOn('#topic-chips', { topic: 's' });
-ok('초3+ · 과학·지식 = 4권', (get('#ko-cards').innerHTML.match(/<article class="card/g) || []).length === 4,
+ok('초3+ · 과학·지식 = 5권', (get('#ko-cards').innerHTML.match(/<article class="card/g) || []).length === 5,
  (get('#ko-cards').innerHTML.match(/<article class="card/g) || []).length + '권');
 fireOn('#age-chips', { age: 'all' }); fireOn('#topic-chips', { topic: 'all' });
+
+console.log('── 2-1. 한글 무료 e북(스토리위버)');
+fireOn('#age-chips', { age: 'free' });
+ok('무료 e북 칩 = 13권', (get('#ko-cards').innerHTML.match(/<article class="card/g) || []).length === 13,
+  (get('#ko-cards').innerHTML.match(/<article class="card/g) || []).length + '권');
+const koFree = get('#ko-cards').innerHTML.match(/무료 e북 열기/g) || [];
+ok('무료 e북 직링크 13개', koFree.length === 13, koFree.length + '개');
+ok('스토리위버 읽기 주소', get('#ko-cards').innerHTML.includes('storyweaver.org.in/en/stories/60168-rabbit-and-turtle?mode=read'));
+ok('3권 한도 안내', get('#ko-cards').innerHTML.includes('로그인 없이 3권까지'));
+ok('무료 e북에 전자책 검색 링크 없음', !get('#ko-cards').innerHTML.includes('ebook.library.kr/search'));
+fireOn('#age-chips', { age: 'all' });
 
 console.log('── 3. 퀴즈번호 복사');
 clickDoc({ copy: '184237' });

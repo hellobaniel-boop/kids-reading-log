@@ -58,17 +58,19 @@ def main():
         print("── 레이아웃 (390×844)")
         ok("가로 스크롤 없음", page.evaluate("document.documentElement.scrollWidth <= window.innerWidth"),
            page.evaluate("document.documentElement.scrollWidth + '/' + window.innerWidth"))
-        ok("한글 카드 42", page.locator("#ko-cards .card").count() == 42, page.locator("#ko-cards .card").count())
+        ok("한글 카드 55", page.locator("#ko-cards .card").count() == 55, page.locator("#ko-cards .card").count())
         ok("영어 카드 75", page.locator("#en-cards .card").count() == 75, page.locator("#en-cards .card").count())
         ok("탭 3개", page.locator(".tab").count() == 3)
-        ok("히어로 카운터", page.locator("#s-ko").inner_text() == "42")
+        ok("히어로 카운터", page.locator("#s-ko").inner_text() == "55")
         ok("상단 부제 사실 문구", "엄마표 책육아 맘들이 검증한 필독서" in page.locator(".hero p.sub").inner_text(),
            page.locator(".hero p.sub").inner_text())
 
         print("── 무료 e북 바로가기")
         ko_ebooks = page.eval_on_selector_all(
             "#view-ko .ebook", "els => els.map(e => e.textContent.trim() + '|' + e.getAttribute('href') + '|' + e.getAttribute('target'))")
-        ok("한글도서 e북 링크 2개", len(ko_ebooks) == 2, ko_ebooks)
+        ok("한글도서 e북 링크 3개", len(ko_ebooks) == 3, ko_ebooks)
+        ok("두루책방 링크",
+           any("두루책방" in s and "http://xn--hu1b40go5ck8x.com/|_blank" in s for s in ko_ebooks), ko_ebooks)
         ok("국립어린이청소년도서관 링크",
            any("국립어린이청소년도서관" in s and "https://www.nlcy.go.kr/NLCY/main/index.do|_blank" in s for s in ko_ebooks), ko_ebooks)
         ok("경기도서관 링크",
@@ -82,6 +84,29 @@ def main():
         # 카드 하나가 화면 안에 들어오는지
         box = page.locator("#ko-cards .card").first.bounding_box()
         ok("카드 폭이 화면 안", box and box["width"] <= 390, box)
+
+        print("── 한글 무료 e북(스토리위버)")
+        page.click('#age-chips [data-age="free"]')
+        page.wait_for_timeout(300)
+        ok("무료 e북 칩 = 13권", page.locator("#ko-cards .card").count() == 13, page.locator("#ko-cards .card").count())
+        ko_free = page.eval_on_selector_all(
+            "#ko-cards .readbtn", "els => els.map(e => e.getAttribute('href') + '|' + e.getAttribute('target'))")
+        ok("한글 무료 e북 직링크 13개", len(ko_free) == 13, len(ko_free))
+        ok("스토리위버 읽기 주소",
+           all(s.startswith("https://storyweaver.org.in/en/stories/") and "?mode=read" in s for s in ko_free), ko_free[:2])
+        ok("새 창으로 열림", all(s.endswith("|_blank") for s in ko_free))
+        kotext = page.locator("#ko-cards").inner_text()
+        ok("3권 한도 안내", "로그인 없이 3권까지" in kotext and "3권 뒤에는 무료 회원가입" in kotext)
+        ok("쪽수 표시", "7쪽" in kotext and "23쪽" in kotext)
+        ok("가짜 AR 수치 없음(한글)", "null" not in kotext and "undefined" not in kotext, kotext[:80])
+        page.evaluate("window.scrollTo(0, 620)")
+        page.wait_for_timeout(250)
+        page.screenshot(path=os.path.join(SHOTS, "15-ko-free.png"))
+        page.locator("#ko-cards .card").first.screenshot(path=os.path.join(SHOTS, "17-card-ko-free.png"))
+        page.click('#age-chips [data-age="all"]')
+        page.wait_for_timeout(250)
+        page.evaluate("window.scrollTo(0,0)")
+        page.wait_for_timeout(200)
 
         print("── 카드별 전자책 검색 링크")
         ek = page.eval_on_selector_all(

@@ -112,6 +112,8 @@ a{color:inherit}
 }
 .ebook:active{transform:scale(.99); background:var(--sage-soft)}
 .ebook .ar{font-size:9px; opacity:.6; margin-left:auto}
+.ebook.wide{grid-column:1/-1; background:linear-gradient(120deg,#F7FAF4,#F3E3CE); border-color:rgba(140,98,57,.22); color:var(--wood-deep); font-size:12px}
+.ebook.wide:active{background:var(--wood-soft)}
 .ebook-note{margin:7px 0 0; font-size:10.8px; color:var(--ink-mute); font-weight:600; line-height:1.55}
 
 /* 카드 안 전자책 검색 */
@@ -351,10 +353,11 @@ a{color:inherit}
         📄 예스24 무료 독서지도안 바로가기 <span class="ar">↗</span>
       </a>
       <div class="ebooks">
+        <a class="ebook wide" href="http://xn--hu1b40go5ck8x.com/" target="_blank" rel="noopener" id="eb-duru">📚 두루책방 · 가입 없이 보는 한국어 그림책 (씨앗·에누마) <span class="ar">↗</span></a>
         <a class="ebook" href="https://www.nlcy.go.kr/NLCY/main/index.do" target="_blank" rel="noopener" id="eb-nlcy">📖 국립어린이청소년도서관 무료 전자책 <span class="ar">↗</span></a>
         <a class="ebook" href="https://ebook.library.kr/" target="_blank" rel="noopener" id="eb-gg">🏛️ 경기도서관 무료 전자책 <span class="ar">↗</span></a>
       </div>
-      <p class="ebook-note">카드의 <b>📖 전자책 검색</b>을 누르면 그 책 제목으로 경기도서관 전자책을 바로 찾아요.<br>전자책은 두 곳 모두 무료 회원가입 후 볼 수 있어요. (경기도서관은 경기도민 인증 필요)</p>
+      <p class="ebook-note">‘무료 e북’ 칩을 고르면 스토리위버 한국어 그림책이 나와요. <b>📘 무료 e북 열기</b>를 누르면 바로 열리고, 로그인 없이 3권까지 볼 수 있어요(그 뒤엔 무료 회원가입).<br>두루책방은 가입 없이 보거나 PDF로 내려받을 수 있고, <b>📖 전자책 검색</b>은 그 책 제목으로 경기도서관을 찾아요.</p>
     </div>
     <div class="tools">
       <div class="chips" id="age-chips"></div>
@@ -554,31 +557,65 @@ $$('.tab').forEach(b => b.addEventListener('click', () => setTab(b.dataset.tab))
 
 /* ---------------- 한글도서 ---------------- */
 let koAge = 'all', koTopic = 'all';
+const koFiltered = (b) => koAge==='all' || (koAge==='free' ? !!b.free : b.age===koAge);
 function renderKoChips(){
-  const ages = [['all','전체'],['u','6~7세'],['e12','초1~2'],['e34','초3+']];
+  const ages = [['all','전체'],['free','무료 e북'],['u','6~7세'],['e12','초1~2'],['e34','초3+']];
   $('#age-chips').innerHTML = ages.map(([v,l]) =>
-    `<button class="chip" data-age="${v}" aria-pressed="${koAge===v}">${l}<span class="n">${v==='all'?BOOKS.filter(b=>b.kind==='ko').length:BOOKS.filter(b=>b.kind==='ko'&&b.age===v).length}</span></button>`
+    `<button class="chip" data-age="${v}" aria-pressed="${koAge===v}">${v==='free'?'📘 ':''}${l}<span class="n">${v==='all'?BOOKS.filter(b=>b.kind==='ko').length:v==='free'?BOOKS.filter(b=>b.kind==='ko'&&b.free).length:BOOKS.filter(b=>b.kind==='ko'&&b.age===v).length}</span></button>`
   ).join('');
   const topics = [['all','전체 주제'],['c','창작·전래'],['s','과학·지식'],['p','인물·사회']];
   $('#topic-chips').innerHTML = topics.map(([v,l]) =>
-    `<button class="chip" data-topic="${v}" aria-pressed="${koTopic===v}">${l}<span class="n">${v==='all'?BOOKS.filter(b=>b.kind==='ko'&&(koAge==='all'||b.age===koAge)).length:BOOKS.filter(b=>b.kind==='ko'&&(koAge==='all'||b.age===koAge)&&b.topic===v).length}</span></button>`
+    `<button class="chip" data-topic="${v}" aria-pressed="${koTopic===v}">${l}<span class="n">${v==='all'?BOOKS.filter(b=>b.kind==='ko'&&koFiltered(b)).length:BOOKS.filter(b=>b.kind==='ko'&&koFiltered(b)&&b.topic===v).length}</span></button>`
   ).join('');
 }
 $('#age-chips').addEventListener('click', e => {
   const b = e.target.closest('[data-age]'); if(!b) return;
   koAge = b.dataset.age; renderKo();
 });
+/* 한글 무료 e북은 스토리위버 직링크 — 카드 버튼은 <a href> 그대로 열린다 */
 $('#topic-chips').addEventListener('click', e => {
   const b = e.target.closest('[data-topic]'); if(!b) return;
   koTopic = b.dataset.topic; renderKo();
 });
 
+const KO_LEVEL = { L1:'L1 · 첫 읽기', L2:'L2 · 짧은 문장', L3:'L3 · 이야기 읽기', L4:'L4 · 긴 이야기' };
 function renderKo(){
   renderKoChips();
-  const list = BOOKS.filter(b => b.kind==='ko' && (koAge==='all'||b.age===koAge) && (koTopic==='all'||b.topic===koTopic));
-  $('#ko-note').textContent = `${list.length}권 · ${koAge==='all'?'전 연령':AGE[koAge]} · ${koTopic==='all'?'전 주제':TOPIC[koTopic]}`;
+  const list = BOOKS.filter(b => b.kind==='ko' && koFiltered(b) && (koTopic==='all'||b.topic===koTopic));
+  $('#ko-note').textContent = koAge==='free'
+    ? `무료 e북 ${list.length}권 · 로그인 없이 3권까지${koTopic==='all'?'':' · '+TOPIC[koTopic]}`
+    : `${list.length}권 · ${koAge==='all'?'전 연령':AGE[koAge]} · ${koTopic==='all'?'전 주제':TOPIC[koTopic]}`;
   $('#ko-cards').innerHTML = list.map(b => {
     const r = recOf(b.id), fav = !!S.wishes[b.id];
+    const koActs = `<div class="acts">
+        <button class="act fav${fav?' on':''}" data-fav="${b.id}" aria-label="찜">${fav?'💛':'🤍'}</button>
+        <button class="act ${r?'done':'primary'}" data-rec="${b.id}">${r?'✏️ 독서록 수정':'✍️ 읽었어요 · 독서록'}</button>
+      </div>`;
+    if(b.free){
+      return `<article class="card${r?' done':''}">
+      <div class="ctop">
+        <span class="badge free">무료 e북</span>
+        <div class="ctitle">
+          <h3>${esc(b.title)}</h3>
+          <p class="sub">${esc(b.author)}</p>
+        </div>
+      </div>
+      <p class="why">${esc(b.why)}</p>
+      <div class="quizrow freerow">
+        <div class="qmeta">
+          <div class="qno"><b>${esc(b.pages)}쪽</b> · ${esc(b.level)} · 로그인 없이 3권까지</div>
+          <div class="qline">스토리위버 무료 한국어 그림책 · 3권 뒤에는 무료 회원가입</div>
+        </div>
+      </div>
+      <a class="readbtn" href="${esc(b.url)}" target="_blank" rel="noopener">📘 무료 e북 열기 <span class="ar">↗</span></a>
+      <div class="tags">
+        <span class="tag hi">${esc(KO_LEVEL[b.level]||b.level)}</span>
+        <span class="tag">${TOPIC[b.topic]}</span>
+        ${r ? `<span class="tag hi">읽음 · ${stars(r.rating)}</span>` : ''}
+      </div>
+      ${koActs}
+    </article>`;
+    }
     return `<article class="card${r?' done':''}">
       <div class="ctop">
         <span class="badge ${b.age}">${AGE[b.age]}</span>

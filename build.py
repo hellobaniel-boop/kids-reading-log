@@ -14,7 +14,7 @@ from data_books import (BOOKS, CHECK_MAIN, CHECKS, CRITERIA, INTRO, LIST_AGE,
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "index.html")
 TPL = os.path.join(HERE, "template.html")
-COVER_VER = "v6"  # 표지 이미지를 교체할 때 올린다 (index.json·sw 캐시 버전과 함께)
+COVER_VER = "v7"  # 표지 이미지를 교체할 때 올린다 (index.json·sw 캐시 버전과 함께)
 
 
 def j(obj):

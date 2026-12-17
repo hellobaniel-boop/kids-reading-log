@@ -406,7 +406,7 @@ function bookCard(b){
         <dt>그림/실사</dt><dd>${esc(b.paper)}</dd>
         <dt>페이지</dt><dd>${esc(b.pages)}</dd>
         <dt>세이펜</dt><dd>${esc(b.pen)}</dd>
-        <dt>검색량</dt><dd>${esc(b.trend === '—' ? '추이 자료 없음' : '4년 ' + b.trend)}</dd>
+        <dt>검색량</dt><dd>${esc(b.trend === '—' ? (b.t25 ? '2025년 ' + b.t25 : '자료 없음') : '4년 ' + b.trend)}</dd>
       </dl>
       <div class="sec"><h4>🍼 아기 찐반응</h4><p>${esc(b.react)}</p></div>
       <div class="sec"><h4>📅 실사용 수명</h4><p>${esc(b.life)}</p></div>

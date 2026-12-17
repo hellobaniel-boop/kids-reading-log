@@ -1,5 +1,5 @@
 /* 투아이맘 연령별 추천도서 가이드 — 오프라인 껍데기 캐시 */
-const CACHE = 'twoai-book-guide-v7';
+const CACHE = 'twoai-book-guide-v8';
 const SHELL = [
   './',
   './index.html',
@@ -17,7 +17,7 @@ self.addEventListener('install', (e) => {
   e.waitUntil((async () => {
     const c = await caches.open(CACHE);
     await c.addAll(SHELL);
-    // 전집 표지 35장은 따로 받아 둔다 (하나가 실패해도 설치는 계속)
+    // 전집 표지 56장은 따로 받아 둔다 (하나가 실패해도 설치는 계속)
     try {
       const list = await (await fetch('./assets/covers/index.json')).json();
       await Promise.allSettled(list.map((u) => c.add(u)));

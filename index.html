@@ -315,6 +315,7 @@ const CHECKS = [["our","우리 아기 상태",["구강기라 보드북·헝겊�
 const KEY = 'twoaibook.v1';
 
 const state = Object.assign({tab:'books', age:'all', cat:'all', q:'', sort:'age', pick:false, stage:'m12', shelfFilter:'all'}, load());
+const openIds = new Set();   // 펼친 카드 (찜/보유 눌러도 접히지 않게)
 function load(){ try{ return JSON.parse(localStorage.getItem(KEY)||'{}'); }catch(e){ return {}; } }
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
 
@@ -394,8 +395,8 @@ function bookCard(b){
       <button class="sbtn" type="button" data-set="have" data-on="${s==='have'?'have':''}" aria-pressed="${s==='have'}">✓ 보유</button>
       <button class="sbtn" type="button" data-set="plan" data-on="${s==='plan'?'plan':''}" aria-pressed="${s==='plan'}">🛒 예정</button>
     </div>
-    <button class="more" type="button" aria-expanded="false">찐반응·수명·단점 보기 <span class="arw">▾</span></button>
-    <div class="bk-detail" hidden>
+    <button class="more" type="button" aria-expanded="${openIds.has(b.id)}">${openIds.has(b.id)?'접기 ':'찐반응·수명·단점 보기 '}<span class="arw">▾</span></button>
+    <div class="bk-detail" ${openIds.has(b.id)?'':'hidden'}>
       <dl class="spec">
         <dt>권수·구성</dt><dd>${esc(b.vol)}</dd>
         <dt>그림/실사</dt><dd>${esc(b.paper)}</dd>
@@ -488,10 +489,11 @@ function countShelf(){
 }
 
 /* ── 탭 ── */
-function showTab(tab){
+function showTab(tab, keepHash){
   state.tab = tab; save();
   document.querySelectorAll('[role=tab]').forEach(t=> t.setAttribute('aria-selected', t.dataset.tab===tab));
   document.querySelectorAll('.panel').forEach(p=> p.hidden = p.id !== 'p-'+tab);
+  if (!keepHash) history.replaceState(null, '', tab === 'books' ? location.pathname + location.search : '#' + tab);
   window.scrollTo({top:0, behavior:'instant'});
 }
 
@@ -517,8 +519,13 @@ document.addEventListener('click', e=>{
     const card = document.querySelector(`.bk[data-id="${id}"]`);
     if (card){
       card.scrollIntoView({block:'center'});
-      const more = card.querySelector('.more');
-      if (more.getAttribute('aria-expanded') !== 'true') more.click();
+      if (!openIds.has(id)){
+        openIds.add(id);
+        const more = card.querySelector('.more');
+        more.setAttribute('aria-expanded','true');
+        more.firstChild.textContent = '접기 ';
+        const det = card.querySelector('.bk-detail'); if (det) det.hidden = false;
+      }
     }
     return;
   }
@@ -532,6 +539,8 @@ document.addEventListener('click', e=>{
 
   if (t.classList.contains('more')){
     const open = t.getAttribute('aria-expanded') === 'true';
+    const card = t.closest('.bk');
+    if (card){ if (open) openIds.delete(card.dataset.id); else openIds.add(card.dataset.id); }
     t.setAttribute('aria-expanded', String(!open));
     const d = t.parentElement.querySelector('.bk-detail');
     if (d) d.hidden = open;
@@ -574,7 +583,25 @@ renderCrits(); renderChecks();
 renderShelfFilter(); renderShelf(); countShelf();
 $('#sort').value = state.sort || 'age';
 $('#pickonly').setAttribute('aria-pressed', String(!!state.pick));
-showTab(state.tab || 'books');
+
+// 해시로 바로 열기: #road · #crit · #shelf · #book=chupi
+const hash = (location.hash || '').replace('#','');
+let startTab = state.tab || 'books';
+if (['books','road','crit','shelf'].includes(hash)) startTab = hash;
+showTab(startTab, true);
+if (hash.startsWith('book=')){
+  const id = hash.slice(5);
+  const card = document.querySelector(`.bk[data-id="${id}"]`);
+  if (card){
+    showTab('books', true);
+    openIds.add(id);
+    const more = card.querySelector('.more');
+    more.setAttribute('aria-expanded','true');
+    more.firstChild.textContent = '접기 ';
+    card.querySelector('.bk-detail').hidden = false;
+    setTimeout(()=> card.scrollIntoView({block:'center'}), 60);
+  }
+}
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(()=>{}));

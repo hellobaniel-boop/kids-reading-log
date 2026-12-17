@@ -14,6 +14,7 @@ from data_books import (BOOKS, CHECK_MAIN, CHECKS, CRITERIA, INTRO, LIST_AGE,
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "index.html")
 TPL = os.path.join(HERE, "template.html")
+COVER_VER = "v5"  # 표지 이미지를 교체할 때 올린다 (index.json·sw 캐시 버전과 함께)
 
 
 def j(obj):
@@ -26,8 +27,10 @@ def main():
     # 표지 경로 주입 + 파일 존재 확인
     covers_dir = os.path.join(HERE, "assets", "covers")
     for b in BOOKS:
-        b["cover"] = f"assets/covers/{b['id']}.jpg"
-        assert os.path.exists(os.path.join(HERE, b["cover"])), f"missing cover {b['id']}"
+        path = f"assets/covers/{b['id']}.jpg"
+        assert os.path.exists(os.path.join(HERE, path)), f"missing cover {b['id']}"
+        # 표지를 바꿔도 기기에 남은 예전 이미지가 보이지 않도록 버전을 붙인다
+        b["cover"] = f"{path}?{COVER_VER}"
 
     # 검증: id 중복·로드맵 참조 확인
     ids = [b["id"] for b in BOOKS]

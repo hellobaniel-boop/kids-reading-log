@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>연령별 추천도서 가이드 · @twoai_mom</title>
-<meta name="description" content="유아 전집·낱권 35종의 스펙·가격·찐반응·실사용 수명·단점까지, 0~6세 월령별 로드맵과 시기별 책 고르는 기준을 한 장에. 찜·보유 체크는 내 폰에만 저장돼요.">
+<title>0-3세 책육아 시작표 · 연령별 추천도서 가이드 · @twoai_mom</title>
+<meta name="description" content="0-3세 책육아 시작표. 전집·낱권 35종 표지·스펙·가격·찐반응·실사용 수명·단점과 0~36개월 로드맵, 시기별 책 고르는 기준, 연령별·분야별 전집 목록. 찜·보유 체크는 내 폰에만 저장돼요.">
 <meta name="theme-color" content="#FCF6E8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#12251B" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-title" content="투아이 책가이드">
@@ -16,8 +16,8 @@
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
-<meta property="og:title" content="연령별 추천도서 가이드 · @twoai_mom">
-<meta property="og:description" content="책은 좋아할 수 있게, 환경은 관심사 따라. 유아 전집 35종 + 0~6세 로드맵 + 시기별 구매 기준.">
+<meta property="og:title" content="0-3세 책육아 시작표 · @twoai_mom">
+<meta property="og:description" content="책은 좋아할 수 있게, 환경은 관심사 따라. 전집 35종 표지·찐후기 + 0~36개월 로드맵 + 시기별 기준.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="./og.png">
 <meta property="og:image:width" content="1200">
@@ -70,6 +70,7 @@
   .brandline b{color:var(--green); font-weight:800}
   h1{font-size:24px; line-height:1.24; letter-spacing:-.03em; margin:0; font-weight:800}
   @media (max-width:379px){ h1{font-size:21px} }
+  h1 .h1sub{display:block; font-size:13.5px; font-weight:800; color:var(--green2); letter-spacing:-.01em; margin-top:5px}
   .philo{font-family:var(--fh); font-size:17px; color:var(--green2); margin:8px 0 0; line-height:1.45}
   .badges{display:flex; gap:6px; flex-wrap:wrap; margin:11px 0 0}
   .badge{font-size:10.5px; font-weight:800; padding:4px 9px; border-radius:999px; background:var(--butter-soft); color:#6B5410; border:1px solid var(--butter-line)}
@@ -78,10 +79,10 @@
 
   /* tabs */
   nav.tabs{position:sticky; top:0; z-index:30; background:var(--bg); padding:8px 0 8px; margin-top:4px; box-shadow:0 -1px 0 var(--line) inset}
-  .tabsline{display:flex; gap:6px; overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch; padding:0 14px; margin:0 auto; max-width:720px}
+  .tabsline{display:flex; gap:5px; overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch; padding:0 14px; margin:0 auto; max-width:720px}
   .tabsline::-webkit-scrollbar{display:none}
-  .tab{flex:0 0 auto; display:inline-flex; align-items:center; gap:5px; padding:8px 12px; border-radius:999px;
-    font-size:12.5px; font-weight:800; color:var(--ink2); background:var(--paper); border:1px solid var(--line); white-space:nowrap}
+  .tab{flex:0 0 auto; display:inline-flex; align-items:center; gap:4px; padding:8px 9px; border-radius:999px;
+    font-size:12px; font-weight:800; color:var(--ink2); background:var(--paper); border:1px solid var(--line); white-space:nowrap}
   .tab[aria-selected="true"]{background:var(--green); color:#FCF6E8; border-color:var(--green)}
   .tab .n{font-size:10px; font-weight:800; opacity:.65}
 
@@ -114,7 +115,10 @@
   /* book card */
   .bk{background:var(--card); border:1px solid var(--line); border-radius:15px; padding:12px 12px 10px; margin:0 0 10px; box-shadow:var(--shadow)}
   .bk.pick{border-color:var(--butter-line)}
-  .bk-top{display:flex; gap:8px; align-items:flex-start}
+  .bk-top{display:flex; gap:10px; align-items:flex-start}
+  .cover{flex:0 0 auto; width:66px; height:88px; object-fit:cover; object-position:center;
+    border-radius:8px; border:1px solid var(--line); background:var(--soft); box-shadow:0 1px 4px rgba(60,48,20,.10)}
+  .bk-head{flex:1 1 auto; min-width:0}
   .bk-name{font-size:16px; font-weight:800; letter-spacing:-.02em; line-height:1.3; flex:1 1 auto}
   .bk-name .pickbadge{font-size:9.5px; font-weight:800; padding:2px 7px; border-radius:999px;
     background:var(--butter); color:#3F3208; border:1px solid var(--butter-line); white-space:nowrap}
@@ -158,8 +162,8 @@
   /* roadmap */
   .stages{display:flex; gap:5px; overflow-x:auto; scrollbar-width:none; margin:0 0 11px; padding-bottom:2px}
   .stages::-webkit-scrollbar{display:none}
-  .stage{flex:0 0 auto; padding:6px 9px; border-radius:11px; border:1px solid var(--line); background:var(--paper); font-size:11.5px; font-weight:800; color:var(--ink2); line-height:1.2; text-align:center}
-  .stage small{display:block; font-size:9px; font-weight:700; color:var(--ink3); margin-top:1px}
+  .stage{flex:0 0 auto; padding:6px 7px; border-radius:11px; border:1px solid var(--line); background:var(--paper); font-size:10.5px; font-weight:800; color:var(--ink2); line-height:1.2; text-align:center}
+  .stage small{display:block; font-size:8.5px; font-weight:700; color:var(--ink3); margin-top:1px}
   .stage[aria-pressed="true"]{background:var(--green); border-color:var(--green); color:#FCF6E8}
   .stage[aria-pressed="true"] small{color:#CBE0C8}
   .rcard{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:14px; box-shadow:var(--shadow); margin:0 0 10px}
@@ -215,6 +219,40 @@
   .resetline{text-align:center; margin:14px 0 0}
   .resetline button{font-size:11px; font-weight:700; color:var(--ink3); text-decoration:underline; text-underline-offset:2px}
 
+
+  /* 가이드 소개 */
+  .intro{background:var(--card); border:1px solid var(--line); border-radius:14px; margin:0 0 10px; box-shadow:var(--shadow)}
+  .intro summary{list-style:none; display:flex; align-items:center; gap:7px; padding:11px 13px; font-size:12.5px; font-weight:800; color:var(--green2); cursor:pointer}
+  .intro summary::-webkit-details-marker{display:none}
+  .intro .ibody{padding:0 13px 12px; font-size:12px; color:var(--ink2); line-height:1.6}
+  .intro .ibody b{color:var(--green)}
+  /* 기준표 */
+  .tblrow{background:var(--card); border:1px solid var(--line); border-radius:13px; padding:11px 12px; margin:0 0 8px; box-shadow:var(--shadow)}
+  .tblrow .age{display:inline-block; font-size:11.5px; font-weight:800; color:#3F3208; background:var(--butter); border:1px solid var(--butter-line); border-radius:999px; padding:2px 9px}
+  .tblrow .crit{margin:7px 0 0; font-size:13.5px; font-weight:800; letter-spacing:-.02em}
+  .tblrow .kv{display:grid; grid-template-columns:44px 1fr; gap:2px 8px; margin:7px 0 0; font-size:11.5px; color:var(--ink2)}
+  .tblrow .kv dt{font-size:10px; font-weight:800; color:var(--ink3); padding-top:1px}
+  .tblrow .kv dd{margin:0; line-height:1.45}
+  .tblrow .ex{display:flex; gap:4px; flex-wrap:wrap; margin-top:5px}
+  /* 로드맵 스펙 */
+  .rrow{display:grid; grid-template-columns:62px 1fr; gap:3px 9px; padding:7px 0; border-top:1px solid var(--line); font-size:12px}
+  .rrow:first-child{border-top:0}
+  .rrow dt{font-size:10.5px; font-weight:800; color:var(--ink3); padding-top:1px}
+  .rrow dd{margin:0; color:var(--ink2); line-height:1.5}
+  .rkw{display:inline-block; font-size:10px; font-weight:800; color:#6B5410; background:var(--butter-soft); border:1px solid var(--butter-line); border-radius:999px; padding:2px 8px; margin-left:6px; vertical-align:2px}
+  /* 성향·목록 */
+  .taste{background:var(--card); border:1px solid var(--line); border-radius:13px; padding:11px 12px; margin:0 0 8px; box-shadow:var(--shadow)}
+  .taste b{display:block; font-size:13px; font-weight:800; letter-spacing:-.02em}
+  .taste .tf{margin:3px 0 7px; font-size:11px; color:var(--ink3)}
+  .listblock{background:var(--card); border:1px solid var(--line); border-radius:13px; padding:11px 12px; margin:0 0 8px; box-shadow:var(--shadow)}
+  .listblock h4{margin:0 0 7px; font-size:12px; font-weight:800; color:var(--green2)}
+  .bchip.plain{background:var(--paper); border-color:var(--line); color:var(--ink2)}
+  .qbox{font-family:var(--fh); font-size:15.5px; color:var(--green2); text-align:center; line-height:1.5; margin:8px 0 14px; padding:0 8px}
+  .subhead{font-size:12.5px; font-weight:800; margin:16px 0 6px; color:var(--green)}
+  .subhead:first-child{margin-top:0}
+  .pd{font-size:11.5px; color:var(--ink3); margin:0 0 9px; line-height:1.5}
+  .crtop small{font-weight:700; color:var(--ink3); font-size:10.5px; margin-left:4px}
+
   footer{margin:22px 0 8px; padding:14px 0 0; border-top:1px solid var(--line)}
   .fnote{font-size:10.5px; color:var(--ink3); line-height:1.65; margin:0 0 6px}
   .fsig{font-family:var(--fh); font-size:15px; color:var(--green2)}
@@ -228,20 +266,21 @@
 <div class="wrap">
   <header>
     <p class="brandline">🌱 <b>@twoai_mom</b> <span>· 무료 나눔 자료</span></p>
-    <h1>연령별 추천도서 가이드</h1>
+    <h1>0-3세 책육아 시작표<span class="h1sub">연령별 추천도서 가이드</span></h1>
     <p class="philo">책은 좋아할 수 있게, 환경은 관심사 따라.</p>
     <div class="badges">
       <span class="badge g">전집·낱권 __NBOOK__종</span>
-      <span class="badge">0~6세 로드맵</span>
-      <span class="badge">시기별 구매 기준</span>
+      <span class="badge">개월별 책 고르는 기준</span>
+      <span class="badge">전집 목록·분야 정리</span>
     </div>
   </header>
 
   <nav class="tabs" aria-label="탭">
     <div class="tabsline" role="tablist">
-      <button class="tab" role="tab" data-tab="books" aria-selected="true">📚 백과 <span class="n">__NBOOK__</span></button>
+      <button class="tab" role="tab" data-tab="books" aria-selected="true">📚 백과</button>
       <button class="tab" role="tab" data-tab="road" aria-selected="false">🧭 로드맵</button>
       <button class="tab" role="tab" data-tab="crit" aria-selected="false">💡 기준</button>
+      <button class="tab" role="tab" data-tab="list" aria-selected="false">📋 목록</button>
       <button class="tab" role="tab" data-tab="shelf" aria-selected="false">✅ 책장 <span class="n" data-shelfn>0</span></button>
     </div>
   </nav>
@@ -249,7 +288,11 @@
   <!-- 백과 -->
   <section class="panel" id="p-books">
     <h2 class="ptitle">도서·전집 백과</h2>
-    <p class="pdesc">스펙·가격·찐반응·실사용 수명·현실 단점까지 한 카드에 담았어요. 카드를 눌러 더 보세요.</p>
+    <p class="pdesc">표지·스펙·가격·찐반응·실사용 수명·현실 단점까지 한 카드에 담았어요. 카드를 눌러 더 보세요.</p>
+    <details class="intro">
+      <summary>📖 이 가이드는 (투아이맘 인사말)</summary>
+      <div class="ibody" id="introbody"></div>
+    </details>
     <div class="searchbox">
       <span class="ic">🔍</span>
       <input id="q" type="search" placeholder="전집명·출판사·특징 검색 (예: 보드북, 실사, 음원)" autocomplete="off">
@@ -276,22 +319,45 @@
   <!-- 로드맵 -->
   <section class="panel" id="p-road" hidden>
     <h2 class="ptitle">월령별 로드맵</h2>
-    <p class="pdesc">지금 시기 책육아 포인트 + 꼭 들이기 좋은 책 + 피해야 할 실패 패턴.</p>
+    <p class="pdesc">이 시기 핵심·추천 형태·고르는 기준·활용법, 추천 도서·전집, 책 고를 때 체크까지 한 장에.</p>
     <div class="stages" id="stages" role="group" aria-label="월령 선택"></div>
     <div id="roadcard"></div>
-    <a class="jump" href="#" data-goto="crit">💡 시기별 구매 기준도 같이 보기 →</a>
+    <a class="jump" href="#" data-goto="crit">💡 한눈에 보는 기준표 보기 →</a>
   </section>
 
   <!-- 기준 -->
   <section class="panel" id="p-crit" hidden>
-    <h2 class="ptitle">시기별 책 고르는 기준</h2>
-    <p class="pdesc">개월수마다 '꼭 사야 하는 기준'과 '사면 안 되는 책'이 달라요. 사기 전에 이 표만 봐도 실패가 확 줄어요.</p>
+    <h2 class="ptitle">한눈에 보는 0~3세 책 고르는 기준</h2>
+    <p class="pd">같은 '책'도 시기마다 골라야 하는 이유가 달라요. 이 표 하나만 봐도 우리 아기에게 맞는 책이 보여요.</p>
+    <div id="table"></div>
+    <p class="qbox">“좋은 책은 비싼 책이 아니라<br>우리 아이가 자주 만나고 싶어지는 책이에요.”</p>
+
+    <h2 class="ptitle">시기별 구매 기준</h2>
+    <p class="pd">개월수마다 '꼭 사야 하는 기준'과 '사면 안 되는 책'이 달라요. 사기 전에 이것만 봐도 실패가 확 줄어요.</p>
     <div id="crits"></div>
-    <p class="quote">“책을 잘 고르는 게 아니라,<br>우리 아기 시기에 맞게 고르는 것.”</p>
-    <h2 class="ptitle">🛒 사기 전 체크리스트</h2>
-    <p class="pdesc">실제 후기에서 나온 실패 지점만 모았어요. 탭해서 하나씩 지워 보세요.</p>
+
+    <h2 class="ptitle">✅ 책 사기 전 이것만 확인하세요</h2>
+    <p class="pd">투아이맘 책육아 체크리스트 8개 — 탭해서 하나씩 확인해 보세요.</p>
+    <div class="checkbox" id="checkmain"></div>
+    <p class="count" id="ckmain"></p>
+
+    <h2 class="ptitle">🛒 전집 살 때 추가 체크</h2>
+    <p class="pd">실사용 후기에서 나온 전집 실패 지점만 모았어요.</p>
     <div id="checks"></div>
     <p class="count" id="ckcount"></p>
+  </section>
+
+  <!-- 목록 -->
+  <section class="panel" id="p-list" hidden>
+    <h2 class="ptitle">전집 목록</h2>
+    <p class="pd">유정 님이 직접 정리한 연령별·분야별 목록이에요. 카드가 있는 전집은 눌러서 스펙까지 볼 수 있어요.</p>
+    <h3 class="subhead">👶 연령별 전집 추천</h3>
+    <div id="listage"></div>
+    <h3 class="subhead">📚 전집 분야별 정리</h3>
+    <div id="listfield"></div>
+    <h3 class="subhead">🧸 우리 아이 성향별 추천</h3>
+    <div id="listtaste"></div>
+    <p class="qbox">“책육아는 많이 읽히는 게 아니라<br>아이 일상 가까이에 책이 자주 있는 것부터.”</p>
   </section>
 
   <!-- 책장 -->
@@ -316,6 +382,12 @@ const BOOKS = __BOOKS__;
 const STAGES = __STAGES__;
 const CRITERIA = __CRITERIA__;
 const CHECKS = __CHECKS__;
+const TABLE = __TABLE__;
+const CHECK_MAIN = __CHECKMAIN__;
+const LIST_AGE = __LISTAGE__;
+const LIST_FIELD = __LISTFIELD__;
+const LIST_TASTE = __LISTTASTE__;
+const INTRO = __INTRO__;
 const KEY = 'twoaibook.v1';
 
 const state = Object.assign({tab:'books', age:'all', cat:'all', q:'', sort:'age', pick:false, stage:'m12', shelfFilter:'all'}, load());
@@ -386,8 +458,13 @@ function bookCard(b){
   const pick = b.pick ? '<span class="pickbadge">⭐ 추천</span>' : '';
   const catCls = /자연|인지/.test(b.cat) ? 'cat c2' : 'cat';
   return `<article class="bk${b.pick?' pick':''}" data-id="${b.id}">
-    <div class="bk-top"><div class="bk-name">${esc(b.name)}</div></div>
-    <div class="bk-meta"><span class="${catCls}">${esc(b.cat)}</span>${esc(b.pub)} · ${months(b)}${pick}</div>
+    <div class="bk-top">
+      <img class="cover" src="${b.cover}" alt="${esc(b.name)} 표지" loading="lazy" decoding="async">
+      <div class="bk-head">
+        <div class="bk-name">${esc(b.name)}</div>
+        <div class="bk-meta"><span class="${catCls}">${esc(b.cat)}</span>${esc(b.pub)} · ${months(b)}${pick}</div>
+      </div>
+    </div>
     <p class="bk-sum">${esc(b.sum)}</p>
     <dl class="prices">
       <dt>정가</dt><dd class="v-price">${esc(b.price)}</dd>
@@ -428,24 +505,46 @@ function renderBooks(){
 /* ── 로드맵 ── */
 function renderStages(){
   $('#stages').innerHTML = STAGES.map(s=>
-    `<button class="stage" type="button" data-stage="${s.key}" aria-pressed="${state.stage===s.key}">${s.label}<small>${s.sub}</small></button>`).join('');
+    `<button class="stage" type="button" data-stage="${s.key}" aria-pressed="${state.stage===s.key}">${s.label}<small>${s.kw}</small></button>`).join('');
 }
 function renderRoad(){
-  const s = STAGES.find(x=>x.key===state.stage) || STAGES[2];
-  const picks = s.picks.map(id=>BOOKS.find(b=>b.id===id)).filter(Boolean);
+  const s = STAGES.find(x=>x.key===state.stage) || STAGES[0];
+  const rows = s.rows.map(([k,v])=>`<div class="rrow"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
+  const ex = s.examples.map(n=>{
+    const id = NAME2ID[n] || null;
+    return id ? `<button class="bchip" type="button" data-jump="${id}">${esc(n)}</button>`
+              : `<span class="bchip plain">${esc(n)}</span>`;
+  }).join('');
+  const cks = s.checks.map((q,i)=>{
+    const k = 'st:'+s.key+':'+i;
+    const on = (state.checks||{})[k];
+    return `<button class="ck" type="button" data-ck2="${s.key}:${i}" aria-pressed="${on?1:0}"><span class="bx">✓</span><span>${esc(q)}</span></button>`;
+  }).join('');
   $('#roadcard').innerHTML = `<div class="rcard">
-    <div class="rhead"><h3>${s.label}</h3><span>${s.sub}</span></div>
-    <p class="point">${esc(s.point)}</p>
-    <div class="rblock"><h4>🌱 이 시기 꼭 들이기 좋은 책</h4>
-      <div class="bchips">${picks.map(b=>`<button class="bchip" type="button" data-jump="${b.id}">${esc(b.name)}</button>`).join('')}</div>
+    <div class="rhead"><h3>${s.label}</h3><span>${esc(s.sub)}</span></div>
+    <dl style="margin:0 0 10px">${rows}</dl>
+    <div class="rblock"><h4>🌱 이 시기 추천 도서·전집</h4>
+      <div class="bchips">${ex}</div>
+    </div>
+    <div class="rblock"><h4>✅ 책 고를 때 체크</h4>
+      <div class="checkbox" style="box-shadow:none;border:1px solid var(--line);margin:0">${cks}</div>
     </div>
     <div class="rblock"><h4>⚠️ 피해야 할 실패 패턴</h4>
       <ul class="fails">${s.fails.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>
     </div>
+    <div class="tipbox"><b>💛 twoai_mom 한마디</b><p>${esc(s.tip)}</p></div>
   </div>`;
 }
 
 /* ── 기준 ── */
+function renderTable(){
+  $('#table').innerHTML = TABLE.map(([age, crit, field, ex])=>`<div class="tblrow">
+    <span class="age">${esc(age)}</span>
+    <p class="crit">${esc(crit)}</p>
+    <dl class="kv"><dt>추천 분야</dt><dd>${esc(field)}</dd></dl>
+    <div class="ex">${chipsFor(ex)}</div>
+  </div>`).join('');
+}
 function renderCrits(){
   $('#crits').innerHTML = CRITERIA.map(c=>`<div class="crumbox">
     <div class="crtop"><span class="crmonth">${c.month}</span><span class="crsub">${esc(c.title)}</span></div>
@@ -453,6 +552,19 @@ function renderCrits(){
     <div class="crav"><b>사면 안 되는 책</b><ul>${c.avoid.map(a=>`<li>${esc(a)}</li>`).join('')}</ul></div>
     <p class="crnote">${esc(c.note)}</p>
   </div>`).join('');
+}
+function renderCheckMain(){
+  const st = state.checks || (state.checks = {});
+  $('#checkmain').innerHTML = `<h3>투아이맘 책육아 체크리스트</h3>` + CHECK_MAIN.map((q,i)=>{
+    const k = 'main:'+i;
+    return `<button class="ck" type="button" data-ck2="main:${i}" aria-pressed="${st[k]?1:0}"><span class="bx">✓</span><span>${esc(q)}</span></button>`;
+  }).join('');
+  updateMainCount();
+}
+function updateMainCount(){
+  const st = state.checks || {};
+  const done = CHECK_MAIN.filter((_,i)=>st['main:'+i]).length;
+  $('#ckmain').textContent = `${done} / ${CHECK_MAIN.length} 확인했어요`;
 }
 function ckKey(g,i){ return 'ck:'+g+':'+i; }
 function renderChecks(){
@@ -465,8 +577,25 @@ function renderChecks(){
 function updateCkCount(){
   const total = CHECKS.reduce((n,c)=>n+c[2].length,0);
   const st = state.checks || {};
-  const done = Object.values(st).filter(Boolean).length;
+  const done = st ? Object.keys(st).filter(k=>k.startsWith('ck:') || (k.includes(':') && !k.startsWith('main:') && !k.startsWith('st:'))).length : 0;
   $('#ckcount').textContent = `${done} / ${total} 체크했어요`;
+}
+
+/* ── 목록 ── */
+function chipsFor(names){
+  return names.map(n=>{
+    const id = NAME2ID[n] || null;
+    return id ? `<button class="bchip" type="button" data-jump="${id}">${esc(n)}</button>`
+              : `<span class="bchip plain">${esc(n)}</span>`;
+  }).join('');
+}
+function renderLists(){
+  $('#listage').innerHTML = LIST_AGE.map(([age, names])=>`<div class="listblock">
+    <h4>${esc(age)}</h4><div class="bchips">${chipsFor(names)}</div></div>`).join('');
+  $('#listfield').innerHTML = LIST_FIELD.map(([field, names])=>`<div class="listblock">
+    <h4>${esc(field)}</h4><div class="bchips">${chipsFor(names)}</div></div>`).join('');
+  $('#listtaste').innerHTML = LIST_TASTE.map(([t, f, names])=>`<div class="taste">
+    <b>${esc(t)}</b><p class="tf">${esc(f)}</p><div class="bchips">${chipsFor(names)}</div></div>`).join('');
 }
 
 /* ── 책장 ── */
@@ -552,6 +681,16 @@ document.addEventListener('click', e=>{
     return;
   }
 
+  if (t.dataset.ck2){
+    const [g,i] = t.dataset.ck2.split(':');
+    state.checks = state.checks || {};
+    const k = (g === 'main' ? 'main:' : 'st:'+g+':') + i;
+    if (state.checks[k]) delete state.checks[k]; else state.checks[k] = 1;
+    save(); t.setAttribute('aria-pressed', state.checks[k]?1:0);
+    if (g === 'main') updateMainCount(); else renderRoad();
+    return;
+  }
+
   if (t.dataset.ck){
     const [g,i] = t.dataset.ck.split(':');
     state.checks = state.checks || {};
@@ -583,7 +722,8 @@ $('#sort').addEventListener('change', e=>{ state.sort = e.target.value; save(); 
 /* ── 시작 ── */
 renderAgeChips(); renderCatChips(); renderBooks();
 renderStages(); renderRoad();
-renderCrits(); renderChecks();
+renderCrits(); renderChecks(); renderTable(); renderCheckMain(); renderLists();
+$('#introbody').innerHTML = esc(INTRO);
 renderShelfFilter(); renderShelf(); countShelf();
 $('#sort').value = state.sort || 'age';
 $('#pickonly').setAttribute('aria-pressed', String(!!state.pick));
@@ -591,7 +731,7 @@ $('#pickonly').setAttribute('aria-pressed', String(!!state.pick));
 // 해시로 바로 열기: #road · #crit · #shelf · #book=chupi
 const hash = (location.hash || '').replace('#','');
 let startTab = state.tab || 'books';
-if (['books','road','crit','shelf'].includes(hash)) startTab = hash;
+if (['books','road','crit','list','shelf'].includes(hash)) startTab = hash;
 showTab(startTab, true);
 if (hash.startsWith('book=')){
   const id = hash.slice(5);
@@ -609,7 +749,7 @@ if (hash.startsWith('book=')){
 
 window.addEventListener('hashchange', () => {
   const h = (location.hash || '').replace('#','');
-  if (['books','road','crit','shelf'].includes(h)) showTab(h, true);
+  if (['books','road','crit','list','shelf'].includes(h)) showTab(h, true);
 });
 
 if ('serviceWorker' in navigator) {

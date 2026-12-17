@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>연령별 추천도서 가이드 · @twoai_mom</title>
+<meta name="description" content="유아 전집·낱권 35종의 스펙·가격·찐반응·실사용 수명·단점까지, 0~6세 월령별 로드맵과 시기별 책 고르는 기준을 한 장에. 찜·보유 체크는 내 폰에만 저장돼요.">
+<meta name="theme-color" content="#FCF6E8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12251B" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-title" content="투아이 책가이드">
+<meta name="application-name" content="투아이 책가이드">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<meta property="og:title" content="연령별 추천도서 가이드 · @twoai_mom">
+<meta property="og:description" content="책은 좋아할 수 있게, 환경은 관심사 따라. 유아 전집 35종 + 0~6세 로드맵 + 시기별 구매 기준.">
+<meta property="og:type" content="website">
+<style>
+  @font-face{font-family:'Pretendard';src:url('./fonts/Pretendard-Regular.woff2') format('woff2');font-weight:400 500;font-display:swap}
+  @font-face{font-family:'Pretendard';src:url('./fonts/Pretendard-SemiBold.woff2') format('woff2');font-weight:600;font-display:swap}
+  @font-face{font-family:'Pretendard';src:url('./fonts/Pretendard-Bold.woff2') format('woff2');font-weight:700 800;font-display:swap}
+  @font-face{font-family:'OwnglyphBerry';src:url('./fonts/OwnglyphBerryRyeowon.woff2') format('woff2');font-weight:400;font-display:swap}
+  :root{
+    --bg:#FCF6E8; --paper:#FFFDF7; --card:#FFFFFF; --soft:#F5EDD9; --soft2:#EFE4CB;
+    --green:#1E3D2E; --green2:#2F5741; --green-soft:#E7EFE6; --green-line:#C3D6C4;
+    --butter:#F6DA7F; --butter-soft:#FBF1CB; --butter-line:#EBD588;
+    --ink:#1E3D2E; --ink2:#54665A; --ink3:#8A9689;
+    --line:#E7DCC2; --line2:#D8C9A6;
+    --clay:#B4703F; --clay-soft:#F8EADF; --clay-line:#E6C7AC;
+    --rose:#A8544A; --rose-soft:#FAE9E6; --rose-line:#E9C6C0;
+    --shadow:0 2px 12px rgba(60,48,20,.07);
+    --fb:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Segoe UI',sans-serif;
+    --fh:'OwnglyphBerry','Pretendard',-apple-system,sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#12251B; --paper:#172D21; --card:#1B3327; --soft:#1F3A2C; --soft2:#274533;
+      --green:#EAF2E6; --green2:#CFE0C9; --green-soft:#22392C; --green-line:#3B5847;
+      --butter:#F6DA7F; --butter-soft:#2E3A22; --butter-line:#5A5430;
+      --ink:#F2EFE1; --ink2:#C4CDBE; --ink3:#93A094;
+      --line:#2E4736; --line2:#3F5B48;
+      --clay:#E0A06E; --clay-soft:#33291F; --clay-line:#5B4630;
+      --rose:#E3A199; --rose-soft:#33231F; --rose-line:#5E403A;
+      --shadow:0 2px 12px rgba(0,0,0,.28);
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink); font-family:var(--fb); font-size:15px; line-height:1.55;
+    -webkit-text-size-adjust:100%; -webkit-tap-highlight-color:transparent;
+    padding-bottom:calc(18px + env(safe-area-inset-bottom));
+  }
+  button,input,select{font-family:inherit; font-size:inherit; color:inherit}
+  button{cursor:pointer; border:0; background:none}
+  .wrap{max-width:720px; margin:0 auto; padding:0 14px}
+  a{color:inherit}
+
+  /* header */
+  header{padding:18px 0 10px}
+  .brandline{display:flex; align-items:center; gap:6px; margin:0 0 8px; font-size:11px; letter-spacing:.01em; color:var(--ink3); font-weight:700}
+  .brandline b{color:var(--green); font-weight:800}
+  h1{font-size:24px; line-height:1.24; letter-spacing:-.03em; margin:0; font-weight:800}
+  @media (max-width:379px){ h1{font-size:21px} }
+  .philo{font-family:var(--fh); font-size:17px; color:var(--green2); margin:8px 0 0; line-height:1.45}
+  .badges{display:flex; gap:6px; flex-wrap:wrap; margin:11px 0 0}
+  .badge{font-size:10.5px; font-weight:800; padding:4px 9px; border-radius:999px; background:var(--butter-soft); color:#6B5410; border:1px solid var(--butter-line)}
+  @media (prefers-color-scheme: dark){ .badge{color:var(--butter)} }
+  .badge.g{background:var(--green-soft); color:var(--green2); border-color:var(--green-line)}
+
+  /* tabs */
+  nav.tabs{position:sticky; top:0; z-index:30; background:var(--bg); padding:8px 0 8px; margin-top:4px; box-shadow:0 -1px 0 var(--line) inset}
+  .tabsline{display:flex; gap:6px; overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch; padding:0 14px; margin:0 auto; max-width:720px}
+  .tabsline::-webkit-scrollbar{display:none}
+  .tab{flex:0 0 auto; display:inline-flex; align-items:center; gap:5px; padding:8px 12px; border-radius:999px;
+    font-size:12.5px; font-weight:800; color:var(--ink2); background:var(--paper); border:1px solid var(--line); white-space:nowrap}
+  .tab[aria-selected="true"]{background:var(--green); color:#FCF6E8; border-color:var(--green)}
+  .tab .n{font-size:10px; font-weight:800; opacity:.65}
+
+  /* panels */
+  .panel{padding:14px 0 6px}
+  .panel[hidden]{display:none}
+  h2.ptitle{font-size:15px; margin:0 0 3px; font-weight:800; letter-spacing:-.02em}
+  p.pdesc{margin:0 0 12px; font-size:11.5px; color:var(--ink3); line-height:1.5}
+
+  /* search + filters */
+  .searchbox{position:relative; margin:0 0 9px}
+  .searchbox input{width:100%; padding:11px 36px 11px 36px; border-radius:12px; border:1px solid var(--line2);
+    background:var(--paper); font-size:13.5px; outline:none}
+  .searchbox input:focus{border-color:var(--green2); box-shadow:0 0 0 3px var(--green-soft)}
+  .searchbox .ic{position:absolute; left:12px; top:50%; transform:translateY(-50%); font-size:13px; opacity:.6}
+  .searchbox .clr{position:absolute; right:6px; top:50%; transform:translateY(-50%); width:26px; height:26px; border-radius:50%; font-size:13px; color:var(--ink3)}
+  .rowline{display:flex; gap:6px; align-items:center; flex-wrap:wrap; margin:0 0 8px}
+  .chips{display:flex; gap:5px; overflow-x:auto; scrollbar-width:none; padding-bottom:2px}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 auto; font-size:11.5px; font-weight:700; padding:6px 10px; border-radius:999px;
+    border:1px solid var(--line); background:var(--paper); color:var(--ink2)}
+  .chip[aria-pressed="true"]{background:var(--green-soft); border-color:var(--green-line); color:var(--green2); font-weight:800}
+  .toggle{display:inline-flex; align-items:center; gap:5px; font-size:11.5px; font-weight:800; padding:6px 11px;
+    border-radius:999px; border:1px solid var(--butter-line); background:var(--butter-soft); color:#6B5410}
+  .toggle[aria-pressed="true"]{background:var(--butter); color:#3F3208}
+  @media (prefers-color-scheme: dark){ .toggle{color:var(--butter)} .toggle[aria-pressed="true"]{color:#26330F} }
+  select.sort{font-size:11.5px; font-weight:700; padding:6px 8px; border-radius:999px; border:1px solid var(--line); background:var(--paper); color:var(--ink2)}
+  .count{font-size:11px; color:var(--ink3); margin:2px 0 10px}
+
+  /* book card */
+  .bk{background:var(--card); border:1px solid var(--line); border-radius:15px; padding:12px 12px 10px; margin:0 0 10px; box-shadow:var(--shadow)}
+  .bk.pick{border-color:var(--butter-line)}
+  .bk-top{display:flex; gap:8px; align-items:flex-start}
+  .bk-name{font-size:16px; font-weight:800; letter-spacing:-.02em; line-height:1.3; flex:1 1 auto}
+  .bk-name .pickbadge{font-size:9.5px; font-weight:800; padding:2px 7px; border-radius:999px;
+    background:var(--butter); color:#3F3208; border:1px solid var(--butter-line); white-space:nowrap}
+  @media (max-width:359px){ .bk-name{font-size:15px} }
+  .bk-meta{font-size:11px; color:var(--ink3); margin:5px 0 0; display:flex; align-items:center; gap:6px; flex-wrap:wrap}
+  .cat{font-size:10px; font-weight:800; padding:2px 7px; border-radius:6px; background:var(--green-soft); color:var(--green2); border:1px solid var(--green-line)}
+  .cat.c2{background:var(--clay-soft); color:var(--clay); border-color:var(--clay-line)}
+  .bk-sum{margin:7px 0 0; font-size:12.5px; color:var(--ink2); line-height:1.5}
+  .prices{display:grid; grid-template-columns:34px 1fr; gap:3px 7px; align-items:start;
+    margin:9px 0 0; font-size:11px; color:var(--ink2); background:var(--soft); border-radius:11px; padding:8px 9px}
+  .prices dt{font-size:9.5px; font-weight:800; color:var(--ink3); letter-spacing:.02em; padding-top:1px}
+  .prices dd{margin:0; line-height:1.45}
+  .prices .v-price{color:var(--ink); font-weight:700}
+  .prices .v-hot{color:#6B5410; font-weight:700}
+  .prices .v-dg{color:var(--clay); font-weight:700}
+  @media (prefers-color-scheme: dark){ .prices .v-hot{color:var(--butter)} }
+  .bk-acts{display:flex; gap:5px; margin:9px 0 0}
+  .sbtn{flex:1 1 0; font-size:11px; font-weight:800; padding:6px 4px; border-radius:9px; border:1px solid var(--line); background:var(--paper); color:var(--ink2); white-space:nowrap; min-width:0; overflow:hidden; text-overflow:ellipsis}
+  .sbtn[data-on="wish"]{background:var(--butter); border-color:var(--butter-line); color:#3F3208}
+  .sbtn[data-on="have"]{background:var(--green); border-color:var(--green); color:#FCF6E8}
+  .sbtn[data-on="plan"]{background:var(--clay); border-color:var(--clay); color:#FFF8F1}
+  .more{width:100%; text-align:left; font-size:11.5px; font-weight:800; color:var(--green2); padding:8px 0 2px; margin-top:6px}
+  .more .arw{transition:transform .15s}
+  .more[aria-expanded="true"] .arw{display:inline-block; transform:rotate(180deg)}
+  .bk-detail{border-top:1px dashed var(--line2); margin:8px 0 0; padding-top:10px}
+  .bk-detail[hidden]{display:none}
+  dl.spec{display:grid; grid-template-columns:64px 1fr; gap:3px 8px; margin:0 0 10px; font-size:11.5px}
+  dl.spec dt{color:var(--ink3); font-weight:700; font-size:10.5px; padding-top:1px}
+  dl.spec dd{margin:0; color:var(--ink); line-height:1.45}
+  .sec{margin:0 0 9px}
+  .sec h4{margin:0 0 3px; font-size:11.5px; font-weight:800; color:var(--green2)}
+  .sec p{margin:0; font-size:12px; color:var(--ink2); line-height:1.55}
+  .tipbox{margin:9px 0 0; background:var(--butter-soft); border:1px solid var(--butter-line); border-radius:11px; padding:9px 11px}
+  .tipbox b{font-size:10.5px; color:#6B5410; display:block; margin-bottom:2px}
+  .tipbox p{margin:0; font-size:12px; color:#4A3C12; line-height:1.55}
+  @media (prefers-color-scheme: dark){
+    .tipbox b{color:var(--butter)} .tipbox p{color:#EDE3C4}
+  }
+  .empty{text-align:center; color:var(--ink3); font-size:12.5px; padding:34px 10px; line-height:1.7}
+
+  /* roadmap */
+  .stages{display:flex; gap:5px; overflow-x:auto; scrollbar-width:none; margin:0 0 11px; padding-bottom:2px}
+  .stages::-webkit-scrollbar{display:none}
+  .stage{flex:0 0 auto; padding:6px 9px; border-radius:11px; border:1px solid var(--line); background:var(--paper); font-size:11.5px; font-weight:800; color:var(--ink2); line-height:1.2; text-align:center}
+  .stage small{display:block; font-size:9px; font-weight:700; color:var(--ink3); margin-top:1px}
+  .stage[aria-pressed="true"]{background:var(--green); border-color:var(--green); color:#FCF6E8}
+  .stage[aria-pressed="true"] small{color:#CBE0C8}
+  .rcard{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:14px; box-shadow:var(--shadow); margin:0 0 10px}
+  .rhead{display:flex; align-items:baseline; gap:8px; margin:0 0 8px}
+  .rhead h3{margin:0; font-size:18px; font-weight:800; letter-spacing:-.03em}
+  .rhead span{font-size:11px; font-weight:800; color:var(--clay); background:var(--clay-soft); border-radius:999px; padding:2px 8px}
+  .rcard p.point{margin:0 0 12px; font-size:13px; color:var(--ink2); line-height:1.65}
+  .rblock{margin:0 0 11px}
+  .rblock h4{margin:0 0 6px; font-size:12px; font-weight:800; color:var(--green2)}
+  .bchips{display:flex; gap:5px; flex-wrap:wrap}
+  .bchip{font-size:11.5px; font-weight:700; padding:6px 10px; border-radius:10px; border:1px solid var(--green-line); background:var(--green-soft); color:var(--green2)}
+  .bchip:active{transform:scale(.98)}
+  ul.fails{margin:0; padding-left:16px; font-size:12px; color:var(--rose); line-height:1.6}
+  ul.fails li{margin:0 0 3px}
+  .jump{display:inline-flex; align-items:center; gap:4px; margin-top:4px; font-size:11px; font-weight:800; color:var(--green2); text-decoration:underline; text-underline-offset:2px}
+
+  /* criteria */
+  .crumbox{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:14px; margin:0 0 10px; box-shadow:var(--shadow)}
+  .crtop{display:flex; align-items:center; gap:8px; margin:0 0 4px}
+  .crmonth{font-size:19px; font-weight:800; color:var(--green); letter-spacing:-.03em}
+  .crsub{font-size:11px; font-weight:800; color:var(--ink3)}
+  .crmust{list-style:none; margin:9px 0 0; padding:0}
+  .crmust li{display:flex; gap:8px; padding:8px 0; border-top:1px solid var(--line)}
+  .crmust li:first-child{border-top:0; padding-top:2px}
+  .crmust .num{flex:0 0 auto; width:19px; height:19px; border-radius:6px; background:var(--green-soft); color:var(--green2); font-size:10.5px; font-weight:800; display:grid; place-items:center; margin-top:1px}
+  .crmust b{display:block; font-size:12.5px; font-weight:800}
+  .crmust span{font-size:11.5px; color:var(--ink2)}
+  .crav{background:var(--rose-soft); border:1px solid var(--rose-line); border-radius:11px; padding:9px 11px; margin:10px 0 0}
+  .crav b{font-size:10.5px; color:var(--rose); display:block; margin-bottom:2px}
+  .crav ul{margin:0; padding-left:15px; font-size:11.5px; color:var(--rose); line-height:1.55}
+  .crnote{margin:9px 0 0; font-size:11.5px; color:var(--ink2); background:var(--soft); border-radius:10px; padding:8px 10px; line-height:1.5}
+  .quote{font-family:var(--fh); font-size:17px; color:var(--green2); text-align:center; line-height:1.5; margin:14px 0 16px; padding:0 6px}
+
+  /* checks */
+  .checkbox{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:13px; margin:0 0 10px; box-shadow:var(--shadow)}
+  .checkbox h3{margin:0 0 8px; font-size:12.5px; font-weight:800; color:var(--green2)}
+  .ck{display:flex; align-items:flex-start; gap:9px; width:100%; text-align:left; padding:8px 0; border-top:1px solid var(--line); font-size:12px; color:var(--ink2); line-height:1.5}
+  .ck:first-of-type{border-top:0}
+  .ck .bx{flex:0 0 auto; width:19px; height:19px; border-radius:6px; border:1.5px solid var(--line2); display:grid; place-items:center; font-size:11px; color:transparent; margin-top:1px}
+  .ck[aria-pressed="true"]{color:var(--ink)}
+  .ck[aria-pressed="true"] .bx{background:var(--green); border-color:var(--green); color:#FCF6E8}
+
+  /* shelf */
+  .shelf-filter{display:flex; gap:5px; margin:0 0 10px}
+  .srow{display:flex; align-items:center; gap:9px; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:10px 11px; margin:0 0 7px; box-shadow:var(--shadow)}
+  .srow .t{flex:1 1 auto; min-width:0}
+  .srow .t b{display:block; font-size:13px; font-weight:800; letter-spacing:-.02em; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .srow .t span{font-size:10.5px; color:var(--ink3)}
+  .srow .st{flex:0 0 auto; font-size:10px; font-weight:800; padding:3px 8px; border-radius:999px; background:var(--soft); color:var(--ink2)}
+  .srow .st.wish{background:var(--butter-soft); color:#6B5410; border:1px solid var(--butter-line)}
+  .srow .st.have{background:var(--green); color:#FCF6E8}
+  .srow .st.plan{background:var(--clay-soft); color:var(--clay); border:1px solid var(--clay-line)}
+  .resetline{text-align:center; margin:14px 0 0}
+  .resetline button{font-size:11px; font-weight:700; color:var(--ink3); text-decoration:underline; text-underline-offset:2px}
+
+  footer{margin:22px 0 8px; padding:14px 0 0; border-top:1px solid var(--line)}
+  .fnote{font-size:10.5px; color:var(--ink3); line-height:1.65; margin:0 0 6px}
+  .fsig{font-family:var(--fh); font-size:15px; color:var(--green2)}
+  .toast{position:fixed; left:50%; bottom:22px; transform:translate(-50%, 10px); background:var(--green); color:#FCF6E8;
+    font-size:12px; font-weight:800; padding:9px 16px; border-radius:999px; opacity:0; pointer-events:none; transition:all .18s; z-index:60; max-width:88vw; text-align:center}
+  .toast.on{opacity:1; transform:translate(-50%,0)}
+  @media (prefers-reduced-motion: reduce){ *{transition:none!important} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="brandline">🌱 <b>@twoai_mom</b> <span>· 무료 나눔 자료</span></p>
+    <h1>연령별 추천도서 가이드</h1>
+    <p class="philo">책은 좋아할 수 있게, 환경은 관심사 따라.</p>
+    <div class="badges">
+      <span class="badge g">전집·낱권 __NBOOK__종</span>
+      <span class="badge">0~6세 로드맵</span>
+      <span class="badge">시기별 구매 기준</span>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="탭">
+    <div class="tabsline" role="tablist">
+      <button class="tab" role="tab" data-tab="books" aria-selected="true">📚 백과 <span class="n">__NBOOK__</span></button>
+      <button class="tab" role="tab" data-tab="road" aria-selected="false">🧭 로드맵</button>
+      <button class="tab" role="tab" data-tab="crit" aria-selected="false">💡 기준</button>
+      <button class="tab" role="tab" data-tab="shelf" aria-selected="false">✅ 책장 <span class="n" data-shelfn>0</span></button>
+    </div>
+  </nav>
+
+  <!-- 백과 -->
+  <section class="panel" id="p-books">
+    <h2 class="ptitle">도서·전집 백과</h2>
+    <p class="pdesc">스펙·가격·찐반응·실사용 수명·현실 단점까지 한 카드에 담았어요. 카드를 눌러 더 보세요.</p>
+    <div class="searchbox">
+      <span class="ic">🔍</span>
+      <input id="q" type="search" placeholder="전집명·출판사·특징 검색 (예: 보드북, 실사, 음원)" autocomplete="off">
+      <button class="clr" id="qclr" type="button" aria-label="검색어 지우기" hidden>✕</button>
+    </div>
+    <div class="rowline">
+      <div class="chips" id="agechips" role="group" aria-label="연령"></div>
+    </div>
+    <div class="rowline">
+      <div class="chips" id="catchips" role="group" aria-label="카테고리"></div>
+    </div>
+    <div class="rowline">
+      <button class="toggle" id="pickonly" type="button" aria-pressed="false">⭐ 투아이맘 추천만</button>
+      <select class="sort" id="sort" aria-label="정렬">
+        <option value="age">추천 월령순</option>
+        <option value="price">정가 낮은순</option>
+        <option value="name">이름순</option>
+      </select>
+    </div>
+    <p class="count" id="count"></p>
+    <div id="books"></div>
+  </section>
+
+  <!-- 로드맵 -->
+  <section class="panel" id="p-road" hidden>
+    <h2 class="ptitle">월령별 로드맵</h2>
+    <p class="pdesc">지금 시기 책육아 포인트 + 꼭 들이기 좋은 책 + 피해야 할 실패 패턴.</p>
+    <div class="stages" id="stages" role="group" aria-label="월령 선택"></div>
+    <div id="roadcard"></div>
+    <a class="jump" href="#" data-goto="crit">💡 시기별 구매 기준도 같이 보기 →</a>
+  </section>
+
+  <!-- 기준 -->
+  <section class="panel" id="p-crit" hidden>
+    <h2 class="ptitle">시기별 책 고르는 기준</h2>
+    <p class="pdesc">개월수마다 '꼭 사야 하는 기준'과 '사면 안 되는 책'이 달라요. 사기 전에 이 표만 봐도 실패가 확 줄어요.</p>
+    <div id="crits"></div>
+    <p class="quote">“책을 잘 고르는 게 아니라,<br>우리 아기 시기에 맞게 고르는 것.”</p>
+    <h2 class="ptitle">🛒 사기 전 체크리스트</h2>
+    <p class="pdesc">실제 후기에서 나온 실패 지점만 모았어요. 탭해서 하나씩 지워 보세요.</p>
+    <div id="checks"></div>
+    <p class="count" id="ckcount"></p>
+  </section>
+
+  <!-- 책장 -->
+  <section class="panel" id="p-shelf" hidden>
+    <h2 class="ptitle">우리 집 책장</h2>
+    <p class="pdesc">찜 · 보유 · 당근·공구 예정을 체크해 두면 다음에 열어도 그대로 남아 있어요.</p>
+    <div class="shelf-filter" id="shelffilter" role="group" aria-label="책장 필터"></div>
+    <div id="shelf"></div>
+    <div class="resetline"><button type="button" id="shelfreset">책장 기록 모두 지우기</button></div>
+  </section>
+
+  <footer>
+    <p class="fnote">가격·공구가·당근 시세는 2025년 조사 시점 기준이라 지금과 다를 수 있어요. 책 반응과 수명은 실사용 후기 흐름을 한두 문장으로 줄인 것이고, 아이마다 좋아하는 책은 달라요.</p>
+    <p class="fnote">찜·보유 체크는 내 폰 브라우저에만 저장돼요. 서버로 보내지 않아요. 홈 화면에 추가하면 앱처럼 열려요.</p>
+    <p class="fsig">@twoai_mom · 책육아 가이드 💛</p>
+  </footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const BOOKS = __BOOKS__;
+const STAGES = __STAGES__;
+const CRITERIA = __CRITERIA__;
+const CHECKS = __CHECKS__;
+const KEY = 'twoaibook.v1';
+
+const state = Object.assign({tab:'books', age:'all', cat:'all', q:'', sort:'age', pick:false, stage:'m12', shelfFilter:'all'}, load());
+function load(){ try{ return JSON.parse(localStorage.getItem(KEY)||'{}'); }catch(e){ return {}; } }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+
+const CATS = ['전체', ...Array.from(new Set(BOOKS.map(b=>b.cat)))];
+const AGES = [{k:'all',l:'전체 연령'},{k:'a0',l:'0~12개월',m0:0,m1:12},{k:'a1',l:'12~24개월',m0:12,m1:24},{k:'a2',l:'24~36개월',m0:24,m1:36},{k:'a3',l:'36개월+',m0:36,m1:999}];
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function months(b){ return b.m0 + '~' + b.m1 + '개월'; }
+function priceNum(b){
+  const m = String(b.price).match(/([\d,]{3,})/);
+  return m ? Number(m[1].replace(/,/g,'')) : 999999999;
+}
+function shelfOf(id){ return (state.shelf && state.shelf[id]) || ''; }
+function setShelf(id, v){
+  state.shelf = state.shelf || {};
+  if (state.shelf[id] === v) delete state.shelf[id]; else state.shelf[id] = v;
+  save(); renderBooks(); renderShelf(); countShelf();
+  const names = {wish:'찜했어요', have:'보유 중으로 표시했어요', plan:'당근·공구 예정으로 표시했어요'};
+  const v2 = shelfOf(id);
+  if (v2) toast(names[v2]);
+}
+
+let tTimer = null;
+function toast(msg){
+  const t = $('#toast'); t.textContent = msg; t.classList.add('on');
+  clearTimeout(tTimer); tTimer = setTimeout(()=>t.classList.remove('on'), 1600);
+}
+
+/* ── 백과 ── */
+function filtered(){
+  const q = state.q.trim().toLowerCase();
+  const ag = AGES.find(a=>a.k===state.age) || AGES[0];
+  let list = BOOKS.filter(b=>{
+    if (state.pick && !b.pick) return false;
+    if (state.cat !== 'all' && b.cat !== state.cat) return false;
+    if (ag.k !== 'all' && !(b.m0 >= ag.m0 && b.m0 < ag.m1)) return false;
+    if (q){
+      const hay = [b.name,b.pub,b.cat,b.tag,b.sum,b.vol,b.react,b.tip].join(' ').toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+  if (state.sort === 'age') list.sort((a,b)=> a.m0-b.m0 || a.m1-b.m1 || (b.pick?1:0)-(a.pick?1:0));
+  else if (state.sort === 'price') list.sort((a,b)=> priceNum(a)-priceNum(b));
+  else list.sort((a,b)=> a.name.localeCompare(b.name,'ko'));
+  return list;
+}
+
+function renderAgeChips(){
+  $('#agechips').innerHTML = AGES.map(a=>
+    `<button class="chip" type="button" data-age="${a.k}" aria-pressed="${state.age===a.k}">${a.l}</button>`).join('');
+}
+function renderCatChips(){
+  $('#catchips').innerHTML = CATS.map(c=>{
+    const k = c==='전체' ? 'all' : c;
+    return `<button class="chip" type="button" data-cat="${esc(k)}" aria-pressed="${state.cat===k}">${esc(c)}</button>`;
+  }).join('');
+}
+
+function bookCard(b){
+  const s = shelfOf(b.id);
+  const pick = b.pick ? '<span class="pickbadge">⭐ 추천</span>' : '';
+  const catCls = /자연|인지/.test(b.cat) ? 'cat c2' : 'cat';
+  return `<article class="bk${b.pick?' pick':''}" data-id="${b.id}">
+    <div class="bk-top"><div class="bk-name">${esc(b.name)}</div></div>
+    <div class="bk-meta"><span class="${catCls}">${esc(b.cat)}</span>${esc(b.pub)} · ${months(b)}${pick}</div>
+    <p class="bk-sum">${esc(b.sum)}</p>
+    <dl class="prices">
+      <dt>정가</dt><dd class="v-price">${esc(b.price)}</dd>
+      <dt>공구</dt><dd class="v-hot">${esc(b.sale)}</dd>
+      <dt>당근</dt><dd class="v-dg">${esc(b.dang)}</dd>
+    </dl>
+    <div class="bk-acts">
+      <button class="sbtn" type="button" data-set="wish" data-on="${s==='wish'?'wish':''}" aria-pressed="${s==='wish'}">☆ 찜</button>
+      <button class="sbtn" type="button" data-set="have" data-on="${s==='have'?'have':''}" aria-pressed="${s==='have'}">✓ 보유</button>
+      <button class="sbtn" type="button" data-set="plan" data-on="${s==='plan'?'plan':''}" aria-pressed="${s==='plan'}">🛒 예정</button>
+    </div>
+    <button class="more" type="button" aria-expanded="false">찐반응·수명·단점 보기 <span class="arw">▾</span></button>
+    <div class="bk-detail" hidden>
+      <dl class="spec">
+        <dt>권수·구성</dt><dd>${esc(b.vol)}</dd>
+        <dt>그림/실사</dt><dd>${esc(b.paper)}</dd>
+        <dt>페이지</dt><dd>${esc(b.pages)}</dd>
+        <dt>세이펜</dt><dd>${esc(b.pen)}</dd>
+        <dt>검색량</dt><dd>${esc(b.trend === '—' ? '추이 자료 없음' : '4년 ' + b.trend)}</dd>
+      </dl>
+      <div class="sec"><h4>🍼 아기 찐반응</h4><p>${esc(b.react)}</p></div>
+      <div class="sec"><h4>📅 실사용 수명</h4><p>${esc(b.life)}</p></div>
+      <div class="sec"><h4>⚠️ 현실 단점</h4><p>${esc(b.bad)}</p></div>
+      <div class="tipbox"><b>💛 투아이맘 한 줄</b><p>${esc(b.tip)}</p></div>
+    </div>
+  </article>`;
+}
+
+function renderBooks(){
+  const list = filtered();
+  const el = $('#books');
+  el.innerHTML = list.length ? list.map(bookCard).join('') :
+    `<div class="empty">조건에 맞는 책이 없어요.<br>연령·카테고리를 '전체'로 바꿔 보세요.</div>`;
+  const nPick = BOOKS.filter(b=>b.pick).length;
+  $('#count').textContent = `전체 ${BOOKS.length}종 중 ${list.length}종 표시` + (state.pick ? ` · ⭐ 추천 ${nPick}종만` : ` · ⭐ 투아이맘 추천 ${nPick}종`);
+}
+
+/* ── 로드맵 ── */
+function renderStages(){
+  $('#stages').innerHTML = STAGES.map(s=>
+    `<button class="stage" type="button" data-stage="${s.key}" aria-pressed="${state.stage===s.key}">${s.label}<small>${s.sub}</small></button>`).join('');
+}
+function renderRoad(){
+  const s = STAGES.find(x=>x.key===state.stage) || STAGES[2];
+  const picks = s.picks.map(id=>BOOKS.find(b=>b.id===id)).filter(Boolean);
+  $('#roadcard').innerHTML = `<div class="rcard">
+    <div class="rhead"><h3>${s.label}</h3><span>${s.sub}</span></div>
+    <p class="point">${esc(s.point)}</p>
+    <div class="rblock"><h4>🌱 이 시기 꼭 들이기 좋은 책</h4>
+      <div class="bchips">${picks.map(b=>`<button class="bchip" type="button" data-jump="${b.id}">${esc(b.name)}</button>`).join('')}</div>
+    </div>
+    <div class="rblock"><h4>⚠️ 피해야 할 실패 패턴</h4>
+      <ul class="fails">${s.fails.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>
+    </div>
+  </div>`;
+}
+
+/* ── 기준 ── */
+function renderCrits(){
+  $('#crits').innerHTML = CRITERIA.map(c=>`<div class="crumbox">
+    <div class="crtop"><span class="crmonth">${c.month}</span><span class="crsub">${esc(c.title)}</span></div>
+    <ul class="crmust">${c.must.map((m,i)=>`<li><span class="num">${i+1}</span><div><b>${esc(m[0])}</b><span>${esc(m[1])}</span></div></li>`).join('')}</ul>
+    <div class="crav"><b>사면 안 되는 책</b><ul>${c.avoid.map(a=>`<li>${esc(a)}</li>`).join('')}</ul></div>
+    <p class="crnote">${esc(c.note)}</p>
+  </div>`).join('');
+}
+function ckKey(g,i){ return 'ck:'+g+':'+i; }
+function renderChecks(){
+  const st = state.checks || (state.checks = {});
+  $('#checks').innerHTML = CHECKS.map(([g,title,items])=>`<div class="checkbox"><h3>${esc(title)}</h3>
+    ${items.map((t,i)=>`<button class="ck" type="button" data-ck="${g}:${i}" aria-pressed="${st[g+':'+i]?1:0}"><span class="bx">✓</span><span>${esc(t)}</span></button>`).join('')}
+  </div>`).join('');
+  updateCkCount();
+}
+function updateCkCount(){
+  const total = CHECKS.reduce((n,c)=>n+c[2].length,0);
+  const st = state.checks || {};
+  const done = Object.values(st).filter(Boolean).length;
+  $('#ckcount').textContent = `${done} / ${total} 체크했어요`;
+}
+
+/* ── 책장 ── */
+const SFILTERS = [{k:'all',l:'전체'},{k:'wish',l:'☆ 찜'},{k:'have',l:'✓ 보유'},{k:'plan',l:'🛒 예정'}];
+const SNAME = {wish:'찜', have:'보유 중', plan:'예정'};
+function renderShelfFilter(){
+  $('#shelffilter').innerHTML = SFILTERS.map(f=>
+    `<button class="chip" type="button" data-sf="${f.k}" aria-pressed="${state.shelfFilter===f.k}">${f.l}</button>`).join('');
+}
+function renderShelf(){
+  const sh = state.shelf || {};
+  const ids = Object.keys(sh).filter(id=> state.shelfFilter==='all' || sh[id]===state.shelfFilter);
+  const rows = ids.map(id=>{
+    const b = BOOKS.find(x=>x.id===id); if(!b) return '';
+    return `<div class="srow"><div class="t"><b>${esc(b.name)}</b><span>${esc(b.pub)} · ${months(b)}</span></div>
+      <span class="st ${sh[id]}">${SNAME[sh[id]]}</span>
+      <button class="sbtn" style="flex:0 0 auto;padding:6px 9px" type="button" data-set="${sh[id]}" data-id="${id}">취소</button></div>`;
+  }).join('');
+  $('#shelf').innerHTML = rows || `<div class="empty">아직 담은 책이 없어요.<br>백과에서 ☆ 찜 · ✓ 보유 · 🛒 당근·공구를 눌러 담아 보세요.</div>`;
+}
+function countShelf(){
+  const n = Object.keys(state.shelf||{}).length;
+  document.querySelectorAll('[data-shelfn]').forEach(el=> el.textContent = n);
+}
+
+/* ── 탭 ── */
+function showTab(tab){
+  state.tab = tab; save();
+  document.querySelectorAll('[role=tab]').forEach(t=> t.setAttribute('aria-selected', t.dataset.tab===tab));
+  document.querySelectorAll('.panel').forEach(p=> p.hidden = p.id !== 'p-'+tab);
+  window.scrollTo({top:0, behavior:'instant'});
+}
+
+/* ── 이벤트 ── */
+document.addEventListener('click', e=>{
+  const t = e.target.closest('button, a[data-goto]');
+  if (!t) return;
+
+  if (t.dataset.tab){ showTab(t.dataset.tab); return; }
+
+  if (t.dataset.age){ state.age = t.dataset.age; save(); renderAgeChips(); renderBooks(); return; }
+  if (t.dataset.cat){ state.cat = t.dataset.cat; save(); renderCatChips(); renderBooks(); return; }
+  if (t.id === 'pickonly'){ state.pick = !state.pick; save(); t.setAttribute('aria-pressed', state.pick); renderBooks(); return; }
+
+  if (t.dataset.stage){ state.stage = t.dataset.stage; save(); renderStages(); renderRoad(); return; }
+
+  if (t.dataset.jump){
+    const id = t.dataset.jump;
+    showTab('books');
+    state.q = ''; state.age='all'; state.cat='all'; state.pick=false; save();
+    $('#q').value=''; $('#qclr').hidden = true; $('#pickonly').setAttribute('aria-pressed','false');
+    renderAgeChips(); renderCatChips(); renderBooks();
+    const card = document.querySelector(`.bk[data-id="${id}"]`);
+    if (card){
+      card.scrollIntoView({block:'center'});
+      const more = card.querySelector('.more');
+      if (more.getAttribute('aria-expanded') !== 'true') more.click();
+    }
+    return;
+  }
+
+  if (t.dataset.set){
+    const card = t.closest('.bk') || t.closest('.srow');
+    const id = t.dataset.id || (card && card.dataset.id);
+    if (id) setShelf(id, t.dataset.set);
+    return;
+  }
+
+  if (t.classList.contains('more')){
+    const open = t.getAttribute('aria-expanded') === 'true';
+    t.setAttribute('aria-expanded', String(!open));
+    const d = t.parentElement.querySelector('.bk-detail');
+    if (d) d.hidden = open;
+    t.firstChild.textContent = open ? '찐반응·수명·단점 보기 ' : '접기 ';
+    return;
+  }
+
+  if (t.dataset.ck){
+    const [g,i] = t.dataset.ck.split(':');
+    state.checks = state.checks || {};
+    const k = g+':'+i;
+    if (state.checks[k]) delete state.checks[k]; else state.checks[k] = 1;
+    save(); t.setAttribute('aria-pressed', state.checks[k]?1:0); updateCkCount();
+    return;
+  }
+
+  if (t.dataset.sf){ state.shelfFilter = t.dataset.sf; save(); renderShelfFilter(); renderShelf(); return; }
+
+  if (t.dataset.goto){ e.preventDefault(); showTab(t.dataset.goto); return; }
+
+  if (t.id === 'shelfreset'){
+    state.shelf = {}; save(); renderShelf(); renderBooks(); countShelf(); toast('책장 기록을 지웠어요');
+  }
+});
+
+$('#q').addEventListener('input', e=>{
+  state.q = e.target.value; save();
+  $('#qclr').hidden = !state.q;
+  renderBooks();
+});
+$('#qclr').addEventListener('click', ()=>{
+  state.q=''; save(); $('#q').value=''; $('#qclr').hidden = true; renderBooks(); $('#q').focus();
+});
+$('#sort').addEventListener('change', e=>{ state.sort = e.target.value; save(); renderBooks(); });
+
+/* ── 시작 ── */
+renderAgeChips(); renderCatChips(); renderBooks();
+renderStages(); renderRoad();
+renderCrits(); renderChecks();
+renderShelfFilter(); renderShelf(); countShelf();
+$('#sort').value = state.sort || 'age';
+$('#pickonly').setAttribute('aria-pressed', String(!!state.pick));
+showTab(state.tab || 'books');
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+}
+</script>
+</body>
+</html>

@@ -603,6 +603,11 @@ if (hash.startsWith('book=')){
   }
 }
 
+window.addEventListener('hashchange', () => {
+  const h = (location.hash || '').replace('#','');
+  if (['books','road','crit','shelf'].includes(h)) showTab(h, true);
+});
+
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 }

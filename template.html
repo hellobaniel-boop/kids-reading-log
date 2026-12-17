@@ -19,6 +19,10 @@
 <meta property="og:title" content="연령별 추천도서 가이드 · @twoai_mom">
 <meta property="og:description" content="책은 좋아할 수 있게, 환경은 관심사 따라. 유아 전집 35종 + 0~6세 로드맵 + 시기별 구매 기준.">
 <meta property="og:type" content="website">
+<meta property="og:image" content="./og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <style>
   @font-face{font-family:'Pretendard';src:url('./fonts/Pretendard-Regular.woff2') format('woff2');font-weight:400 500;font-display:swap}
   @font-face{font-family:'Pretendard';src:url('./fonts/Pretendard-SemiBold.woff2') format('woff2');font-weight:600;font-display:swap}
@@ -602,6 +606,11 @@ if (hash.startsWith('book=')){
     setTimeout(()=> card.scrollIntoView({block:'center'}), 60);
   }
 }
+
+window.addEventListener('hashchange', () => {
+  const h = (location.hash || '').replace('#','');
+  if (['books','road','crit','shelf'].includes(h)) showTab(h, true);
+});
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(()=>{}));

@@ -1,0 +1,19 @@
+{
+  "name": "투아이맘 연령별 추천도서 가이드",
+  "short_name": "투아이 책가이드",
+  "description": "유아 전집·낱권 35종의 스펙·가격·찐반응·실사용 수명·단점과 0~6세 월령별 로드맵, 시기별 책 고르는 기준을 한 장에. 찜·보유 체크는 내 폰에만 저장돼요.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FCF6E8",
+  "theme_color": "#FCF6E8",
+  "categories": ["parenting", "education", "books", "lifestyle"],
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

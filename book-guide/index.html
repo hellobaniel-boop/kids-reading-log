@@ -489,10 +489,11 @@ function countShelf(){
 }
 
 /* ── 탭 ── */
-function showTab(tab){
+function showTab(tab, keepHash){
   state.tab = tab; save();
   document.querySelectorAll('[role=tab]').forEach(t=> t.setAttribute('aria-selected', t.dataset.tab===tab));
   document.querySelectorAll('.panel').forEach(p=> p.hidden = p.id !== 'p-'+tab);
+  if (!keepHash) history.replaceState(null, '', tab === 'books' ? location.pathname + location.search : '#' + tab);
   window.scrollTo({top:0, behavior:'instant'});
 }
 
@@ -582,7 +583,25 @@ renderCrits(); renderChecks();
 renderShelfFilter(); renderShelf(); countShelf();
 $('#sort').value = state.sort || 'age';
 $('#pickonly').setAttribute('aria-pressed', String(!!state.pick));
-showTab(state.tab || 'books');
+
+// 해시로 바로 열기: #road · #crit · #shelf · #book=chupi
+const hash = (location.hash || '').replace('#','');
+let startTab = state.tab || 'books';
+if (['books','road','crit','shelf'].includes(hash)) startTab = hash;
+showTab(startTab, true);
+if (hash.startsWith('book=')){
+  const id = hash.slice(5);
+  const card = document.querySelector(`.bk[data-id="${id}"]`);
+  if (card){
+    showTab('books', true);
+    openIds.add(id);
+    const more = card.querySelector('.more');
+    more.setAttribute('aria-expanded','true');
+    more.firstChild.textContent = '접기 ';
+    card.querySelector('.bk-detail').hidden = false;
+    setTimeout(()=> card.scrollIntoView({block:'center'}), 60);
+  }
+}
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(()=>{}));

@@ -234,7 +234,6 @@
   .tblrow .kv dt{font-size:10px; font-weight:800; color:var(--ink3); padding-top:1px}
   .tblrow .kv dd{margin:0; line-height:1.45}
   .tblrow .ex{display:flex; gap:4px; flex-wrap:wrap; margin-top:5px}
-  .tblrow .ex span{font-size:11px; font-weight:700; color:var(--green2); background:var(--green-soft); border:1px solid var(--green-line); border-radius:8px; padding:3px 7px}
   /* 로드맵 스펙 */
   .rrow{display:grid; grid-template-columns:62px 1fr; gap:3px 9px; padding:7px 0; border-top:1px solid var(--line); font-size:12px}
   .rrow:first-child{border-top:0}
@@ -544,7 +543,7 @@ function renderTable(){
     <span class="age">${esc(age)}</span>
     <p class="crit">${esc(crit)}</p>
     <dl class="kv"><dt>추천 분야</dt><dd>${esc(field)}</dd></dl>
-    <div class="ex">${ex.map(n=>`<span>${esc(n)}</span>`).join('')}</div>
+    <div class="ex">${chipsFor(ex)}</div>
   </div>`).join('');
 }
 function renderCrits(){

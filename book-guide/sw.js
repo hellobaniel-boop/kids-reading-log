@@ -1,5 +1,5 @@
 /* 투아이맘 연령별 추천도서 가이드 — 오프라인 껍데기 캐시 */
-const CACHE = 'twoai-book-guide-v3';
+const CACHE = 'twoai-book-guide-v4';
 const SHELL = [
   './',
   './index.html',

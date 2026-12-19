@@ -1,0 +1,103 @@
+# 서울특별시교육청 2026 영유아 체험지도 100곳 + 직속기관 1곳 — 네이버 지도 저장 목록용
+# 기관명 | 자치구 | 분야 | 주소 | 네이버 지도 검색 링크
+강서별빛우주과학관 | 강서구 | 과학 | 서울특별시 강서구 금낭화로 178 | https://map.naver.com/p/search/%EA%B0%95%EC%84%9C%EB%B3%84%EB%B9%9B%EC%9A%B0%EC%A3%BC%EA%B3%BC%ED%95%99%EA%B4%80%20%EA%B0%95%EC%84%9C%EA%B5%AC
+시립서울천문대 | 광진구 | 과학 | 서울특별시 광진구 구천면로 2 | https://map.naver.com/p/search/%EC%8B%9C%EB%A6%BD%EC%84%9C%EC%9A%B8%EC%B2%9C%EB%AC%B8%EB%8C%80%20%EA%B4%91%EC%A7%84%EA%B5%AC
+새길과학놀이터 | 금천구 | 과학 | 서울특별시 금천구 시흥대로12길 82, 4층 | https://map.naver.com/p/search/%EC%83%88%EA%B8%B8%EA%B3%BC%ED%95%99%EB%86%80%EC%9D%B4%ED%84%B0%20%EA%B8%88%EC%B2%9C%EA%B5%AC
+노원수학문화관 | 노원구 | 과학 | 서울특별시 노원구 한글비석로19길 28 | https://map.naver.com/p/search/%EB%85%B8%EC%9B%90%EC%88%98%ED%95%99%EB%AC%B8%ED%99%94%EA%B4%80%20%EB%85%B8%EC%9B%90%EA%B5%AC
+서울시립과학관 | 노원구 | 과학 | 서울특별시 노원구 한글비석로 160 | https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%EC%8B%9C%EB%A6%BD%EA%B3%BC%ED%95%99%EA%B4%80%20%EB%85%B8%EC%9B%90%EA%B5%AC
+노원천문우주과학관 | 노원구 | 과학 | 서울특별시 노원구 동일로205길 13 | https://map.naver.com/p/search/%EB%85%B8%EC%9B%90%EC%B2%9C%EB%AC%B8%EC%9A%B0%EC%A3%BC%EA%B3%BC%ED%95%99%EA%B4%80%20%EB%85%B8%EC%9B%90%EA%B5%AC
+서울로봇인공지능과학관 | 도봉구 | 과학 | 서울특별시 도봉구 마들로13길 56 | https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%EB%A1%9C%EB%B4%87%EC%9D%B8%EA%B3%B5%EC%A7%80%EB%8A%A5%EA%B3%BC%ED%95%99%EA%B4%80%20%EB%8F%84%EB%B4%89%EA%B5%AC
+마포365천문대 | 마포구 | 과학 | 서울특별시 마포구 토정로 98 | https://map.naver.com/p/search/%EB%A7%88%ED%8F%AC365%EC%B2%9C%EB%AC%B8%EB%8C%80%20%EB%A7%88%ED%8F%AC%EA%B5%AC
+서대문자연사박물관 | 서대문구 | 과학 | 서울특별시 서대문구 연희로32길 51 | https://map.naver.com/p/search/%EC%84%9C%EB%8C%80%EB%AC%B8%EC%9E%90%EC%97%B0%EC%82%AC%EB%B0%95%EB%AC%BC%EA%B4%80%20%EC%84%9C%EB%8C%80%EB%AC%B8%EA%B5%AC
+국립기상박물관 | 종로구 | 과학 | 서울특별시 종로구 송월길 52 | https://map.naver.com/p/search/%EA%B5%AD%EB%A6%BD%EA%B8%B0%EC%83%81%EB%B0%95%EB%AC%BC%EA%B4%80%20%EC%A2%85%EB%A1%9C%EA%B5%AC
+국립어린이과학관 | 종로구 | 과학 | 서울특별시 종로구 창경궁로 215 | https://map.naver.com/p/search/%EA%B5%AD%EB%A6%BD%EC%96%B4%EB%A6%B0%EC%9D%B4%EA%B3%BC%ED%95%99%EA%B4%80%20%EC%A2%85%EB%A1%9C%EA%B5%AC
+서울특별시교육청융합과학교육원(남부분원) | 구로구 | 과학 | 서울특별시 구로구 구로중앙로27나길 21 | https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%EA%B5%90%EC%9C%A1%EC%B2%AD%EC%9C%B5%ED%95%A9%EA%B3%BC%ED%95%99%EA%B5%90%EC%9C%A1%EC%9B%90%28%EB%82%A8%EB%B6%80%EB%B6%84%EC%9B%90%29%20%EA%B5%AC%EB%A1%9C%EA%B5%AC
+암사동 선사유적박물관 | 강동구 | 역사·전통 | 서울특별시 강동구 올림픽로 875 | https://map.naver.com/p/search/%EC%95%94%EC%82%AC%EB%8F%99%20%EC%84%A0%EC%82%AC%EC%9C%A0%EC%A0%81%EB%B0%95%EB%AC%BC%EA%B4%80%20%EA%B0%95%EB%8F%99%EA%B5%AC
+허준박물관 | 강서구 | 역사·전통 | 서울특별시 강서구 허준로 87 | https://map.naver.com/p/search/%ED%97%88%EC%A4%80%EB%B0%95%EB%AC%BC%EA%B4%80%20%EA%B0%95%EC%84%9C%EA%B5%AC
+서울생활사박물관 | 노원구 | 역사·전통 | 서울특별시 노원구 동일로174길 27 | https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%EC%83%9D%ED%99%9C%EC%82%AC%EB%B0%95%EB%AC%BC%EA%B4%80%20%EB%85%B8%EC%9B%90%EA%B5%AC
+노원전통문화체험관 다완재 | 노원구 | 역사·전통 | 서울특별시 노원구 중계로 181, 노원문화예술회관 6층 | https://map.naver.com/p/search/%EB%85%B8%EC%9B%90%EC%A0%84%ED%86%B5%EB%AC%B8%ED%99%94%EC%B2%B4%ED%97%98%EA%B4%80%20%EB%8B%A4%EC%99%84%EC%9E%AC%20%EB%85%B8%EC%9B%90%EA%B5%AC
+서울한방진흥센터 | 동대문구 | 역사·전통 | 서울특별시 동대문구 약령중앙로 26 | https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%ED%95%9C%EB%B0%A9%EC%A7%84%ED%9D%A5%EC%84%BC%ED%84%B0%20%EB%8F%99%EB%8C%80%EB%AC%B8%EA%B5%AC
+우리옛돌박물관 | 성북구 | 역사·전통 | 서울특별시 성북구 대사관로13길 66 | https://map.naver.com/p/search/%EC%9A%B0%EB%A6%AC%EC%98%9B%EB%8F%8C%EB%B0%95%EB%AC%BC%EA%B4%80%20%EC%84%B1%EB%B6%81%EA%B5%AC
+서울백제어린이박물관 | 송파구 | 역사·전통 | 서울특별시 송파구 올림픽로 424 | https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%EB%B0%B1%EC%A0%9C%EC%96%B4%EB%A6%B0%EC%9D%B4%EB%B0%95%EB%AC%BC%EA%B4%80%20%EC%86%A1%ED%8C%8C%EA%B5%AC
+독도체험관 | 영등포구 | 역사·전통 | 서울특별시 영등포구 영중로 15, 타임스퀘어 지하 2층(GATE 14) | https://map.naver.com/p/search/%EB%8F%85%EB%8F%84%EC%B2%B4%ED%97%98%EA%B4%80%20%EC%98%81%EB%93%B1%ED%8F%AC%EA%B5%AC
+국립중앙박물관 어린이박물관 | 용산구 | 역사·전통 | 서울특별시 용산구 서빙고로 137 | https://map.naver.com/p/search/%EA%B5%AD%EB%A6%BD%EC%A4%91%EC%95%99%EB%B0%95%EB%AC%BC%EA%B4%80%20%EC%96%B4%EB%A6%B0%EC%9D%B4%EB%B0%95%EB%AC%BC%EA%B4%80%20%EC%9A%A9%EC%82%B0%EA%B5%AC
+용산역사박물관 | 용산구 | 역사·전통 | 서울특별시 용산구 한강대로14길 35-29 | https://map.naver.com/p/search/%EC%9A%A9%EC%82%B0%EC%97%AD%EC%82%AC%EB%B0%95%EB%AC%BC%EA%B4%80%20%EC%9A%A9%EC%82%B0%EA%B5%AC
+은평역사한옥박물관 | 은평구 | 역사·전통 | 서울특별시 은평구 연서로50길 8 | https://map.naver.com/p/search/%EC%9D%80%ED%8F%89%EC%97%AD%EC%82%AC%ED%95%9C%EC%98%A5%EB%B0%95%EB%AC%BC%EA%B4%80%20%EC%9D%80%ED%8F%89%EA%B5%AC
+서울기록원 | 은평구 | 역사·전통 | 서울특별시 은평구 통일로62길 7 | https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%EA%B8%B0%EB%A1%9D%EC%9B%90%20%EC%9D%80%ED%8F%89%EA%B5%AC
+국립민속박물관 | 종로구 | 역사·전통 | 서울특별시 종로구 삼청로 37 | https://map.naver.com/p/search/%EA%B5%AD%EB%A6%BD%EB%AF%BC%EC%86%8D%EB%B0%95%EB%AC%BC%EA%B4%80%20%EC%A2%85%EB%A1%9C%EA%B5%AC
+국립민속박물관 어린이박물관 | 종로구 | 역사·전통 | 서울특별시 종로구 삼청로 37 | https://map.naver.com/p/search/%EA%B5%AD%EB%A6%BD%EB%AF%BC%EC%86%8D%EB%B0%95%EB%AC%BC%EA%B4%80%20%EC%96%B4%EB%A6%B0%EC%9D%B4%EB%B0%95%EB%AC%BC%EA%B4%80%20%EC%A2%85%EB%A1%9C%EA%B5%AC
+대한민국역사박물관 | 종로구 | 역사·전통 | 서울특별시 종로구 세종대로 198 | https://map.naver.com/p/search/%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD%EC%97%AD%EC%82%AC%EB%B0%95%EB%AC%BC%EA%B4%80%20%EC%A2%85%EB%A1%9C%EA%B5%AC
+서울역사박물관 | 종로구 | 역사·전통 | 서울특별시 종로구 새문안로 55 | https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%EC%97%AD%EC%82%AC%EB%B0%95%EB%AC%BC%EA%B4%80%20%EC%A2%85%EB%A1%9C%EA%B5%AC
+서울역사박물관 어린이박물관 | 종로구 | 역사·전통 | 서울특별시 종로구 새문안로 55 | https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%EC%97%AD%EC%82%AC%EB%B0%95%EB%AC%BC%EA%B4%80%20%EC%96%B4%EB%A6%B0%EC%9D%B4%EB%B0%95%EB%AC%BC%EA%B4%80%20%EC%A2%85%EB%A1%9C%EA%B5%AC
+서울공예박물관 어린이박물관 | 종로구 | 역사·전통 | 서울특별시 종로구 율곡로3길 4 | https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%EA%B3%B5%EC%98%88%EB%B0%95%EB%AC%BC%EA%B4%80%20%EC%96%B4%EB%A6%B0%EC%9D%B4%EB%B0%95%EB%AC%BC%EA%B4%80%20%EC%A2%85%EB%A1%9C%EA%B5%AC
+뮤지엄김치간 | 종로구 | 역사·전통 | 서울특별시 종로구 인사동길 35-4, 인사동마루 본관 4~6층 | https://map.naver.com/p/search/%EB%AE%A4%EC%A7%80%EC%97%84%EA%B9%80%EC%B9%98%EA%B0%84%20%EC%A2%85%EB%A1%9C%EA%B5%AC
+남산골한옥마을 | 중구 | 역사·전통 | 서울특별시 중구 퇴계로34길 28 | https://map.naver.com/p/search/%EB%82%A8%EC%82%B0%EA%B3%A8%ED%95%9C%EC%98%A5%EB%A7%88%EC%9D%84%20%EC%A4%91%EA%B5%AC
+피규어뮤지엄W | 강남구 | 문화·예술 | 서울특별시 강남구 선릉로158길 3 | https://map.naver.com/p/search/%ED%94%BC%EA%B7%9C%EC%96%B4%EB%AE%A4%EC%A7%80%EC%97%84W%20%EA%B0%95%EB%82%A8%EA%B5%AC
+강동아트센터 | 강동구 | 문화·예술 | 서울특별시 강동구 동남로 870 | https://map.naver.com/p/search/%EA%B0%95%EB%8F%99%EC%95%84%ED%8A%B8%EC%84%BC%ED%84%B0%20%EA%B0%95%EB%8F%99%EA%B5%AC
+겸재정선미술관 | 강서구 | 문화·예술 | 서울특별시 강서구 양천로47길 36 | https://map.naver.com/p/search/%EA%B2%B8%EC%9E%AC%EC%A0%95%EC%84%A0%EB%AF%B8%EC%88%A0%EA%B4%80%20%EA%B0%95%EC%84%9C%EA%B5%AC
+관악아트홀 어린이라운지 | 관악구 | 문화·예술 | 서울특별시 관악구 신림로3길 35, 관악아트홀 1층 어린이라운지 | https://map.naver.com/p/search/%EA%B4%80%EC%95%85%EC%95%84%ED%8A%B8%ED%99%80%20%EC%96%B4%EB%A6%B0%EC%9D%B4%EB%9D%BC%EC%9A%B4%EC%A7%80%20%EA%B4%80%EC%95%85%EA%B5%AC
+관악중앙도서관 어린이자료실 | 관악구 | 문화·예술 | 서울특별시 관악구 신림로3길 35, 관악중앙도서관 1층 어린이자료실 | https://map.naver.com/p/search/%EA%B4%80%EC%95%85%EC%A4%91%EC%95%99%EB%8F%84%EC%84%9C%EA%B4%80%20%EC%96%B4%EB%A6%B0%EC%9D%B4%EC%9E%90%EB%A3%8C%EC%8B%A4%20%EA%B4%80%EC%95%85%EA%B5%AC
+서울시립 북서울미술관 | 노원구 | 문화·예술 | 서울특별시 노원구 동일로 1238 | https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%EC%8B%9C%EB%A6%BD%20%EB%B6%81%EC%84%9C%EC%9A%B8%EB%AF%B8%EC%88%A0%EA%B4%80%20%EB%85%B8%EC%9B%90%EA%B5%AC
+둘리뮤지엄 | 도봉구 | 문화·예술 | 서울특별시 도봉구 시루봉로1길 6 | https://map.naver.com/p/search/%EB%91%98%EB%A6%AC%EB%AE%A4%EC%A7%80%EC%97%84%20%EB%8F%84%EB%B4%89%EA%B5%AC
+마포아트센터 | 마포구 | 문화·예술 | 서울특별시 마포구 대흥로20길 28 | https://map.naver.com/p/search/%EB%A7%88%ED%8F%AC%EC%95%84%ED%8A%B8%EC%84%BC%ED%84%B0%20%EB%A7%88%ED%8F%AC%EA%B5%AC
+국립국악원 국악박물관 | 서초구 | 문화·예술 | 서울특별시 서초구 남부순환로 2364 | https://map.naver.com/p/search/%EA%B5%AD%EB%A6%BD%EA%B5%AD%EC%95%85%EC%9B%90%20%EA%B5%AD%EC%95%85%EB%B0%95%EB%AC%BC%EA%B4%80%20%EC%84%9C%EC%B4%88%EA%B5%AC
+헬로우뮤지움 어린이미술관 | 성동구 | 문화·예술 | 서울특별시 성동구 성수일로12길 20 | https://map.naver.com/p/search/%ED%97%AC%EB%A1%9C%EC%9A%B0%EB%AE%A4%EC%A7%80%EC%9B%80%20%EC%96%B4%EB%A6%B0%EC%9D%B4%EB%AF%B8%EC%88%A0%EA%B4%80%20%EC%84%B1%EB%8F%99%EA%B5%AC
+성북구립미술관 | 성북구 | 문화·예술 | 서울특별시 성북구 성북로 134 | https://map.naver.com/p/search/%EC%84%B1%EB%B6%81%EA%B5%AC%EB%A6%BD%EB%AF%B8%EC%88%A0%EA%B4%80
+송파책박물관 | 송파구 | 문화·예술 | 서울특별시 송파구 송파대로37길 77 | https://map.naver.com/p/search/%EC%86%A1%ED%8C%8C%EC%B1%85%EB%B0%95%EB%AC%BC%EA%B4%80%20%EC%86%A1%ED%8C%8C%EA%B5%AC
+소마미술관 | 송파구 | 문화·예술 | 서울특별시 송파구 올림픽로 424 | https://map.naver.com/p/search/%EC%86%8C%EB%A7%88%EB%AF%B8%EC%88%A0%EA%B4%80%20%EC%86%A1%ED%8C%8C%EA%B5%AC
+서울문화예술교육센터 양천 | 양천구 | 문화·예술 | 서울특별시 양천구 남부순환로64길 2 | https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%EB%AC%B8%ED%99%94%EC%98%88%EC%88%A0%EA%B5%90%EC%9C%A1%EC%84%BC%ED%84%B0%20%EC%96%91%EC%B2%9C%20%EC%96%91%EC%B2%9C%EA%B5%AC
+영등포아트스퀘어 | 영등포구 | 문화·예술 | 서울특별시 영등포구 영중로 15, 타임스퀘어 지하 2층 | https://map.naver.com/p/search/%EC%98%81%EB%93%B1%ED%8F%AC%EC%95%84%ED%8A%B8%EC%8A%A4%ED%80%98%EC%96%B4%20%EC%98%81%EB%93%B1%ED%8F%AC%EA%B5%AC
+크라운해태 키즈뮤지엄 | 용산구 | 문화·예술 | 서울특별시 용산구 한강대로72길 3, 크라운해태제과 지하 1층 | https://map.naver.com/p/search/%ED%81%AC%EB%9D%BC%EC%9A%B4%ED%95%B4%ED%83%9C%20%ED%82%A4%EC%A6%88%EB%AE%A4%EC%A7%80%EC%97%84%20%EC%9A%A9%EC%82%B0%EA%B5%AC
+세계문화박물관 | 은평구 | 문화·예술 | 서울특별시 은평구 불광로 135 | https://map.naver.com/p/search/%EC%84%B8%EA%B3%84%EB%AC%B8%ED%99%94%EB%B0%95%EB%AC%BC%EA%B4%80%20%EC%9D%80%ED%8F%89%EA%B5%AC
+중랑아트센터 | 중랑구 | 문화·예술 | 서울특별시 중랑구 망우로 353, 이노시티 C동 지하 2층 | https://map.naver.com/p/search/%EC%A4%91%EB%9E%91%EC%95%84%ED%8A%B8%EC%84%BC%ED%84%B0%20%EC%A4%91%EB%9E%91%EA%B5%AC
+서울식물원 | 강서구 | 자연·환경 | 서울특별시 강서구 마곡동로 161 | https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%EC%8B%9D%EB%AC%BC%EC%9B%90%20%EA%B0%95%EC%84%9C%EA%B5%AC
+아리수나라 | 광진구 | 자연·환경 | 서울특별시 광진구 능동로 216 | https://map.naver.com/p/search/%EC%95%84%EB%A6%AC%EC%88%98%EB%82%98%EB%9D%BC%20%EA%B4%91%EC%A7%84%EA%B5%AC
+금천에코센터 | 금천구 | 자연·환경 | 서울특별시 금천구 시흥대로73길 70, 금천구청 | https://map.naver.com/p/search/%EA%B8%88%EC%B2%9C%EC%97%90%EC%BD%94%EC%84%BC%ED%84%B0%20%EA%B8%88%EC%B2%9C%EA%B5%AC
+불암산 나비정원 | 노원구 | 자연·환경 | 서울특별시 노원구 한글비석로12길 51-27 | https://map.naver.com/p/search/%EB%B6%88%EC%95%94%EC%82%B0%20%EB%82%98%EB%B9%84%EC%A0%95%EC%9B%90%20%EB%85%B8%EC%9B%90%EA%B5%AC
+노원에코센터 | 노원구 | 자연·환경 | 서울특별시 노원구 덕릉로 460, 마들근린공원 내 | https://map.naver.com/p/search/%EB%85%B8%EC%9B%90%EC%97%90%EC%BD%94%EC%84%BC%ED%84%B0%20%EB%85%B8%EC%9B%90%EA%B5%AC
+중랑천환경센터 | 노원구 | 자연·환경 | 서울특별시 노원구 덕릉로 430 | https://map.naver.com/p/search/%EC%A4%91%EB%9E%91%EC%B2%9C%ED%99%98%EA%B2%BD%EC%84%BC%ED%84%B0%20%EB%85%B8%EC%9B%90%EA%B5%AC
+도봉환경교육센터 | 도봉구 | 자연·환경 | 서울특별시 도봉구 시루봉로6길 33 | https://map.naver.com/p/search/%EB%8F%84%EB%B4%89%ED%99%98%EA%B2%BD%EA%B5%90%EC%9C%A1%EC%84%BC%ED%84%B0%20%EB%8F%84%EB%B4%89%EA%B5%AC
+반딧불이생태관(산악문화체험센터) | 마포구 | 자연·환경 | 서울특별시 마포구 하늘공원로 108 | https://map.naver.com/p/search/%EB%B0%98%EB%94%A7%EB%B6%88%EC%9D%B4%EC%83%9D%ED%83%9C%EA%B4%80%28%EC%82%B0%EC%95%85%EB%AC%B8%ED%99%94%EC%B2%B4%ED%97%98%EC%84%BC%ED%84%B0%29%20%EB%A7%88%ED%8F%AC%EA%B5%AC
+서울에너지드림센터 | 마포구 | 자연·환경 | 서울특별시 마포구 증산로 14 | https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%EC%97%90%EB%84%88%EC%A7%80%EB%93%9C%EB%A6%BC%EC%84%BC%ED%84%B0%20%EB%A7%88%ED%8F%AC%EA%B5%AC
+환경사랑체험관 | 마포구 | 자연·환경 | 서울특별시 마포구 하늘공원로 84 | https://map.naver.com/p/search/%ED%99%98%EA%B2%BD%EC%82%AC%EB%9E%91%EC%B2%B4%ED%97%98%EA%B4%80%20%EB%A7%88%ED%8F%AC%EA%B5%AC
+난지수변생태학습센터 | 마포구 | 자연·환경 | 서울특별시 마포구 마포나루길 83 | https://map.naver.com/p/search/%EB%82%9C%EC%A7%80%EC%88%98%EB%B3%80%EC%83%9D%ED%83%9C%ED%95%99%EC%8A%B5%EC%84%BC%ED%84%B0%20%EB%A7%88%ED%8F%AC%EA%B5%AC
+청계천박물관 | 성동구 | 자연·환경 | 서울특별시 성동구 청계천로 530 | https://map.naver.com/p/search/%EC%B2%AD%EA%B3%84%EC%B2%9C%EB%B0%95%EB%AC%BC%EA%B4%80%20%EC%84%B1%EB%8F%99%EA%B5%AC
+서울하수도과학관 | 성동구 | 자연·환경 | 서울특별시 성동구 자동차시장3길 64 | https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%ED%95%98%EC%88%98%EB%8F%84%EA%B3%BC%ED%95%99%EA%B4%80%20%EC%84%B1%EB%8F%99%EA%B5%AC
+수도박물관 | 성동구 | 자연·환경 | 서울특별시 성동구 왕십리로 27 | https://map.naver.com/p/search/%EC%88%98%EB%8F%84%EB%B0%95%EB%AC%BC%EA%B4%80%20%EC%84%B1%EB%8F%99%EA%B5%AC
+서울새활용플라자 | 성동구 | 자연·환경 | 서울특별시 성동구 자동차시장길 49 | https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%EC%83%88%ED%99%9C%EC%9A%A9%ED%94%8C%EB%9D%BC%EC%9E%90%20%EC%84%B1%EB%8F%99%EA%B5%AC
+서울숲곤충식물원 | 성동구 | 자연·환경 | 서울특별시 성동구 성수동1가 685-715 | https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%EC%88%B2%EA%B3%A4%EC%B6%A9%EC%8B%9D%EB%AC%BC%EC%9B%90%20%EC%84%B1%EB%8F%99%EA%B5%AC
+키즈마린파크 | 송파구 | 자연·환경 | 서울특별시 송파구 송파대로28길 28 | https://map.naver.com/p/search/%ED%82%A4%EC%A6%88%EB%A7%88%EB%A6%B0%ED%8C%8C%ED%81%AC%20%EC%86%A1%ED%8C%8C%EA%B5%AC
+YDP곤충체험학습관 | 영등포구 | 자연·환경 | 서울특별시 영등포구 선유동1로 80, 영등포구청 별관청사 | https://map.naver.com/p/search/YDP%EA%B3%A4%EC%B6%A9%EC%B2%B4%ED%97%98%ED%95%99%EC%8A%B5%EA%B4%80%20%EC%98%81%EB%93%B1%ED%8F%AC%EA%B5%AC
+향림도시농업체험원 | 은평구 | 자연·환경 | 서울특별시 은평구 연서로43길 16-15 | https://map.naver.com/p/search/%ED%96%A5%EB%A6%BC%EB%8F%84%EC%8B%9C%EB%86%8D%EC%97%85%EC%B2%B4%ED%97%98%EC%9B%90%20%EC%9D%80%ED%8F%89%EA%B5%AC
+농업박물관 | 중구 | 자연·환경 | 서울특별시 중구 새문안로 16 | https://map.naver.com/p/search/%EB%86%8D%EC%97%85%EB%B0%95%EB%AC%BC%EA%B4%80%20%EC%A4%91%EA%B5%AC
+중랑구 환경교육센터 | 중랑구 | 자연·환경 | 서울특별시 중랑구 용마산로 697 | https://map.naver.com/p/search/%EC%A4%91%EB%9E%91%EA%B5%AC%20%ED%99%98%EA%B2%BD%EA%B5%90%EC%9C%A1%EC%84%BC%ED%84%B0
+구로재난안전체험장 | 구로구 | 안전 | 서울특별시 구로구 경인로 416 | https://map.naver.com/p/search/%EA%B5%AC%EB%A1%9C%EC%9E%AC%EB%82%9C%EC%95%88%EC%A0%84%EC%B2%B4%ED%97%98%EC%9E%A5%20%EA%B5%AC%EB%A1%9C%EA%B5%AC
+로보카폴리어린이교통공원 | 노원구 | 안전 | 서울특별시 노원구 덕릉로 483 | https://map.naver.com/p/search/%EB%A1%9C%EB%B3%B4%EC%B9%B4%ED%8F%B4%EB%A6%AC%EC%96%B4%EB%A6%B0%EC%9D%B4%EA%B5%90%ED%86%B5%EA%B3%B5%EC%9B%90%20%EB%85%B8%EC%9B%90%EA%B5%AC
+보라매안전체험관 | 동작구 | 안전 | 서울특별시 동작구 여의대방로20나길 16 | https://map.naver.com/p/search/%EB%B3%B4%EB%9D%BC%EB%A7%A4%EC%95%88%EC%A0%84%EC%B2%B4%ED%97%98%EA%B4%80%20%EB%8F%99%EC%9E%91%EA%B5%AC
+한국도로교통공단 교통안전교육센터 | 서초구 | 안전 | 서울특별시 서초구 양재대로 242 | https://map.naver.com/p/search/%ED%95%9C%EA%B5%AD%EB%8F%84%EB%A1%9C%EA%B5%90%ED%86%B5%EA%B3%B5%EB%8B%A8%20%EA%B5%90%ED%86%B5%EC%95%88%EC%A0%84%EA%B5%90%EC%9C%A1%EC%84%BC%ED%84%B0%20%EC%84%9C%EC%B4%88%EA%B5%AC
+서울교통공사 시민안전체험·홍보관 | 서초구 | 안전 | 서울특별시 서초구 신반포로 241, 7호선 반포역 지하 1층 | https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%EA%B5%90%ED%86%B5%EA%B3%B5%EC%82%AC%20%EC%8B%9C%EB%AF%BC%EC%95%88%EC%A0%84%EC%B2%B4%ED%97%98%C2%B7%ED%99%8D%EB%B3%B4%EA%B4%80%20%EC%84%9C%EC%B4%88%EA%B5%AC
+성동생명안전배움터 | 성동구 | 안전 | 서울특별시 성동구 마조로11길 6 | https://map.naver.com/p/search/%EC%84%B1%EB%8F%99%EC%83%9D%EB%AA%85%EC%95%88%EC%A0%84%EB%B0%B0%EC%9B%80%ED%84%B0%20%EC%84%B1%EB%8F%99%EA%B5%AC
+송파안전체험교육관 | 송파구 | 안전 | 서울특별시 송파구 성내천로35길 53 | https://map.naver.com/p/search/%EC%86%A1%ED%8C%8C%EC%95%88%EC%A0%84%EC%B2%B4%ED%97%98%EA%B5%90%EC%9C%A1%EA%B4%80%20%EC%86%A1%ED%8C%8C%EA%B5%AC
+목동재난체험관 | 양천구 | 안전 | 서울특별시 양천구 안양천로 909 | https://map.naver.com/p/search/%EB%AA%A9%EB%8F%99%EC%9E%AC%EB%82%9C%EC%B2%B4%ED%97%98%EA%B4%80%20%EC%96%91%EC%B2%9C%EA%B5%AC
+G밸리산업박물관 | 구로구 | 사회·직업 | 서울특별시 구로구 디지털로26길 38, G타워 3층 | https://map.naver.com/p/search/G%EB%B0%B8%EB%A6%AC%EC%82%B0%EC%97%85%EB%B0%95%EB%AC%BC%EA%B4%80%20%EA%B5%AC%EB%A1%9C%EA%B5%AC
+뉴지엄 | 동작구 | 사회·직업 | 서울특별시 동작구 현충로 124 | https://map.naver.com/p/search/%EB%89%B4%EC%A7%80%EC%97%84%20%EB%8F%99%EC%9E%91%EA%B5%AC
+한국전력 전기박물관 | 서초구 | 사회·직업 | 서울특별시 서초구 효령로72길 60, 한전아트센터 | https://map.naver.com/p/search/%ED%95%9C%EA%B5%AD%EC%A0%84%EB%A0%A5%20%EC%A0%84%EA%B8%B0%EB%B0%95%EB%AC%BC%EA%B4%80%20%EC%84%9C%EC%B4%88%EA%B5%AC
+법원전시관 | 서초구 | 사회·직업 | 서울특별시 서초구 서초대로 219, 법원행정처 1층 | https://map.naver.com/p/search/%EB%B2%95%EC%9B%90%EC%A0%84%EC%8B%9C%EA%B4%80%20%EC%84%9C%EC%B4%88%EA%B5%AC
+국회박물관 어린이박물관 | 영등포구 | 사회·직업 | 서울특별시 영등포구 의사당대로 1, 1층 | https://map.naver.com/p/search/%EA%B5%AD%ED%9A%8C%EB%B0%95%EB%AC%BC%EA%B4%80%20%EC%96%B4%EB%A6%B0%EC%9D%B4%EB%B0%95%EB%AC%BC%EA%B4%80%20%EC%98%81%EB%93%B1%ED%8F%AC%EA%B5%AC
+전쟁기념관 어린이박물관 | 용산구 | 사회·직업 | 서울특별시 용산구 이태원로 29 | https://map.naver.com/p/search/%EC%A0%84%EC%9F%81%EA%B8%B0%EB%85%90%EA%B4%80%20%EC%96%B4%EB%A6%B0%EC%9D%B4%EB%B0%95%EB%AC%BC%EA%B4%80%20%EC%9A%A9%EC%82%B0%EA%B5%AC
+국립경찰박물관 | 종로구 | 사회·직업 | 서울특별시 종로구 송월길 162 | https://map.naver.com/p/search/%EA%B5%AD%EB%A6%BD%EA%B2%BD%EC%B0%B0%EB%B0%95%EB%AC%BC%EA%B4%80%20%EC%A2%85%EB%A1%9C%EA%B5%AC
+서울교육박물관 | 종로구 | 사회·직업 | 서울특별시 종로구 북촌로5길 48 | https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%EA%B5%90%EC%9C%A1%EB%B0%95%EB%AC%BC%EA%B4%80%20%EC%A2%85%EB%A1%9C%EA%B5%AC
+서울상상나라 | 광진구 | 놀이·체험 | 서울특별시 광진구 능동로 216 | https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%EC%83%81%EC%83%81%EB%82%98%EB%9D%BC%20%EA%B4%91%EC%A7%84%EA%B5%AC
+구로구 어린이건강체험관 | 구로구 | 놀이·체험 | 서울특별시 구로구 고척로25길 7 | https://map.naver.com/p/search/%EA%B5%AC%EB%A1%9C%EA%B5%AC%20%EC%96%B4%EB%A6%B0%EC%9D%B4%EA%B1%B4%EA%B0%95%EC%B2%B4%ED%97%98%EA%B4%80
+천왕산 목공체험장 | 구로구 | 놀이·체험 | 서울특별시 구로구 연동로12길 147 | https://map.naver.com/p/search/%EC%B2%9C%EC%99%95%EC%82%B0%20%EB%AA%A9%EA%B3%B5%EC%B2%B4%ED%97%98%EC%9E%A5%20%EA%B5%AC%EB%A1%9C%EA%B5%AC
+초안산도자기체험장 | 노원구 | 놀이·체험 | 서울특별시 노원구 덕릉로60타길 33 | https://map.naver.com/p/search/%EC%B4%88%EC%95%88%EC%82%B0%EB%8F%84%EC%9E%90%EA%B8%B0%EC%B2%B4%ED%97%98%EC%9E%A5%20%EB%85%B8%EC%9B%90%EA%B5%AC
+동작 어린이 영어놀이터 | 동작구 | 놀이·체험 | 서울특별시 동작구 동작대로9길 35 | https://map.naver.com/p/search/%EB%8F%99%EC%9E%91%20%EC%96%B4%EB%A6%B0%EC%9D%B4%20%EC%98%81%EC%96%B4%EB%86%80%EC%9D%B4%ED%84%B0%20%EB%8F%99%EC%9E%91%EA%B5%AC
+어깨동무스토리움 | 마포구 | 놀이·체험 | 서울특별시 마포구 월드컵로 386 | https://map.naver.com/p/search/%EC%96%B4%EA%B9%A8%EB%8F%99%EB%AC%B4%EC%8A%A4%ED%86%A0%EB%A6%AC%EC%9B%80%20%EB%A7%88%ED%8F%AC%EA%B5%AC
+성동아이사랑복합문화센터 | 성동구 | 놀이·체험 | 서울특별시 성동구 난계로 6 | https://map.naver.com/p/search/%EC%84%B1%EB%8F%99%EC%95%84%EC%9D%B4%EC%82%AC%EB%9E%91%EB%B3%B5%ED%95%A9%EB%AC%B8%ED%99%94%EC%84%BC%ED%84%B0%20%EC%84%B1%EB%8F%99%EA%B5%AC
+강동어린이회관 | 강동구 | 놀이·체험 | 서울특별시 강동구 성내로6길 16 | https://map.naver.com/p/search/%EA%B0%95%EB%8F%99%EC%96%B4%EB%A6%B0%EC%9D%B4%ED%9A%8C%EA%B4%80%20%EA%B0%95%EB%8F%99%EA%B5%AC
+송파어린이문화회관 | 송파구 | 놀이·체험 | 서울특별시 송파구 중대로 235 | https://map.naver.com/p/search/%EC%86%A1%ED%8C%8C%EC%96%B4%EB%A6%B0%EC%9D%B4%EB%AC%B8%ED%99%94%ED%9A%8C%EA%B4%80%20%EC%86%A1%ED%8C%8C%EA%B5%AC
+용산어린이정원 | 용산구 | 놀이·체험 | 서울특별시 용산구 한강대로38길 21 | https://map.naver.com/p/search/%EC%9A%A9%EC%82%B0%EC%96%B4%EB%A6%B0%EC%9D%B4%EC%A0%95%EC%9B%90%20%EC%9A%A9%EC%82%B0%EA%B5%AC
+너나들이센터 | 은평구 | 놀이·체험 | 서울특별시 은평구 진관길 23 | https://map.naver.com/p/search/%EB%84%88%EB%82%98%EB%93%A4%EC%9D%B4%EC%84%BC%ED%84%B0%20%EC%9D%80%ED%8F%89%EA%B5%AC
+은평목재문화체험장 | 은평구 | 놀이·체험 | 서울특별시 은평구 통일로 1079-20, 탑골생태공원 내 | https://map.naver.com/p/search/%EC%9D%80%ED%8F%89%EB%AA%A9%EC%9E%AC%EB%AC%B8%ED%99%94%EC%B2%B4%ED%97%98%EC%9E%A5%20%EC%9D%80%ED%8F%89%EA%B5%AC
+어린이 건강놀이터 | 중랑구 | 놀이·체험 | 서울특별시 중랑구 사가정로51길 48, 면목3·8동주민센터 3층 아이맘플러스센터 | https://map.naver.com/p/search/%EC%96%B4%EB%A6%B0%EC%9D%B4%20%EA%B1%B4%EA%B0%95%EB%86%80%EC%9D%B4%ED%84%B0%20%EC%A4%91%EB%9E%91%EA%B5%AC
+서울특별시교육청유아교육진흥원 | 종로구 | 직속기관 | 서울특별시 종로구 사직로9길 15-8 | https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%EA%B5%90%EC%9C%A1%EC%B2%AD%EC%9C%A0%EC%95%84%EA%B5%90%EC%9C%A1%EC%A7%84%ED%9D%A5%EC%9B%90%20%EC%A2%85%EB%A1%9C%EA%B5%AC

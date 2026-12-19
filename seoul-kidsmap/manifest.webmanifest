@@ -1,0 +1,39 @@
+{
+  "name": "투아이 서울 영유아 체험지도 100",
+  "short_name": "서울 체험지도 100",
+  "description": "서울특별시교육청 2026 영유아 체험지도 100곳 — 7개 분야 지도·목록, 가본 곳 도장·찜, 네이버 지도·카카오맵·구글 지도 바로가기. @twoai_mom 무료 나눔.",
+  "lang": "ko",
+  "dir": "ltr",
+  "id": "/kids-reading-log/seoul-kidsmap/",
+  "start_url": "/kids-reading-log/seoul-kidsmap/",
+  "scope": "/kids-reading-log/seoul-kidsmap/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FCF6E8",
+  "theme_color": "#FCF6E8",
+  "categories": [
+    "education",
+    "travel",
+    "parenting"
+  ],
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

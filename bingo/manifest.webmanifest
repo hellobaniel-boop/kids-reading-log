@@ -1,0 +1,20 @@
+{
+  "name": "투아이 독서빙고",
+  "short_name": "투아이 독서빙고",
+  "description": "겨울방학 추천도서 25권으로 5×5 독서 빙고! 유아(4~7세)·초등(1~6학년) 추천도서, 아이별 도장·날짜·한 줄 메모, 빙고 줄 자동 계산, 인증서·A4 인쇄까지. @twoai_mom 무료 나눔.",
+  "lang": "ko",
+  "dir": "ltr",
+  "id": "/kids-reading-log/bingo/",
+  "start_url": "/kids-reading-log/bingo/",
+  "scope": "/kids-reading-log/bingo/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FCF6E8",
+  "theme_color": "#FCF6E8",
+  "categories": ["education", "books", "parenting"],
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -1,5 +1,5 @@
 /* 투아이 영어동요 100 — 오프라인 껍데기 캐시 */
-const CACHE = 'twoai-english-songs-v1';
+const CACHE = 'twoai-english-songs-v2';
 const SHELL = [
   './',
   './index.html',
@@ -7,6 +7,7 @@ const SHELL = [
   './app.js',
   './manifest.webmanifest',
   './data/songs.json',
+  './data/lyrics.json',
   './icon-192.png',
   './icon-512.png',
   './icon-maskable-512.png',

@@ -61,11 +61,21 @@ const dom = {
   installModal: $('#installModal'),
   installNow: $('#installNow'),
   closeInstall: $('#closeInstall'),
-  installDone: $('#installDone')
+  installDone: $('#installDone'),
+  lyricsModal: $('#lyricsModal'),
+  closeLyrics: $('#closeLyrics'),
+  lyricsNum: $('#lyricsNum'),
+  lyricsTitle: $('#lyricsTitle'),
+  lyricsTitleEn: $('#lyricsTitleEn'),
+  lyricsMeta: $('#lyricsMeta'),
+  lyricsBody: $('#lyricsBody'),
+  lyricsSource: $('#lyricsSource'),
+  playerLyricsBtn: $('#playerLyricsBtn')
 };
 
 let songs = [];
 let songById = new Map();
+let lyricsByNum = new Map();
 let favorites = new Set();
 let state = {
   tab: 'all',
@@ -95,6 +105,7 @@ let timerEndsAt = 0;
 let toastTimeout = null;
 let deferredInstallPrompt = null;
 let lastFocusedBeforeModal = null;
+let lastFocusedBeforeLyrics = null;
 
 const ICON_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
 const ICON_PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';
@@ -207,6 +218,7 @@ function songCardHTML(s) {
         `<span class="song-meta"><span class="meta-channel">${esc(s.channel)}</span><span class="meta-dot" aria-hidden="true"></span><span class="meta-theme">${theme.emoji} ${esc(theme.label)}</span></span>` +
       `</span>` +
     `</button>` +
+    `<button class="lyrics-btn" type="button" aria-label="${esc(s.titleKo)} 가사 보기" title="가사 보기" aria-haspopup="dialog">📄</button>` +
     `<button class="fav-btn" type="button" aria-pressed="${fav}" aria-label="${esc(s.titleKo)} ${fav ? '내 플레이리스트에서 빼기' : '내 플레이리스트에 담기'}" title="${fav ? '빼기' : '내 플레이리스트에 담기'}">${HEART_PATH}</button>` +
   `</article>`;
 }
@@ -375,6 +387,7 @@ function updatePlayerMeta() {
   dom.playerQueueInfo.textContent = activeQueue.length ? `${queueIndex + 1} / ${activeQueue.length}` : '';
   dom.miniTitle.textContent = currentSong.titleKo;
   dom.miniSub.textContent = `${currentSong.channel} · ${currentSong.titleEn}`;
+  if (!dom.lyricsModal.hidden) renderLyrics(currentSong);
   const thumbUrl = `https://i.ytimg.com/vi/${encodeURIComponent(currentSong.id)}/mqdefault.jpg`;
   if (dom.miniThumbImg.dataset.src !== thumbUrl) {
     dom.miniThumbImg.dataset.src = thumbUrl;
@@ -808,8 +821,54 @@ function setSleepTimer(minutes) {
   showToast(`⏰ ${m}분 뒤에 재생을 멈출게요`);
 }
 
+/* ---------- lyrics drawer ---------- */
+function renderLyrics(song) {
+  if (!song) return;
+  const data = lyricsByNum.get(song.num) || {};
+  const theme = THEMES[song.theme] || THEMES.all;
+  dom.lyricsNum.textContent = pad2(song.num);
+  dom.lyricsTitle.textContent = song.titleKo;
+  dom.lyricsTitleEn.textContent = song.titleEn;
+  dom.lyricsMeta.innerHTML = `<span class="lyrics-chip">${theme.emoji} ${esc(theme.label)}</span>` +
+    `<span class="lyrics-chip">${esc(song.channel)}</span>` +
+    (song.essential ? '<span class="lyrics-chip is-star">⭐ 엄마 필수곡</span>' : '');
+  const text = (data.text || '').trim();
+  if (text) {
+    dom.lyricsBody.innerHTML = `<p class="lyrics-text">${esc(text)}</p>`;
+  } else {
+    const note = data.note || '아직 이 곡의 가사가 준비되지 않았어요.';
+    dom.lyricsBody.innerHTML = `<div class="lyrics-empty"><div class="lyrics-empty-ico" aria-hidden="true">🎵</div><p class="lyrics-note">${esc(note)}</p></div>`;
+  }
+  const source = (data.source || '').trim();
+  const url = (data.url || '').trim();
+  let srcHtml = '';
+  if (source) srcHtml += `<span>가사 출처 · ${esc(source)}</span>`;
+  if (url) srcHtml += `${srcHtml ? ' ' : ''}<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">원문 영상 보기 ↗</a>`;
+  dom.lyricsSource.innerHTML = srcHtml || '가사 출처 · @twoai_mom 정리';
+  dom.lyricsBody.scrollTop = 0;
+}
+
+function openLyrics(song) {
+  if (!song) return;
+  lastFocusedBeforeLyrics = document.activeElement;
+  renderLyrics(song);
+  dom.lyricsModal.hidden = false;
+  document.body.classList.add('modal-open');
+  if (dom.closeLyrics) dom.closeLyrics.focus();
+}
+
+function closeLyricsModal() {
+  if (!dom.lyricsModal || dom.lyricsModal.hidden) return;
+  dom.lyricsModal.hidden = true;
+  if (dom.installModal.hidden) document.body.classList.remove('modal-open');
+  if (lastFocusedBeforeLyrics && typeof lastFocusedBeforeLyrics.focus === 'function') {
+    lastFocusedBeforeLyrics.focus();
+  }
+}
+
 /* ---------- install guide ---------- */
 function openInstallModal() {
+  if (dom.lyricsModal && !dom.lyricsModal.hidden) closeLyricsModal();
   lastFocusedBeforeModal = document.activeElement;
   dom.installModal.hidden = false;
   document.body.classList.add('modal-open');
@@ -855,6 +914,13 @@ function wireEvents() {
 
   // list delegation
   dom.songList.addEventListener('click', (e) => {
+    const lyricsBtn = e.target.closest('.lyrics-btn');
+    if (lyricsBtn) {
+      const card = lyricsBtn.closest('.song-card');
+      const song = card ? songById.get(card.dataset.id) : null;
+      if (song) openLyrics(song);
+      return;
+    }
     const favBtn = e.target.closest('.fav-btn');
     if (favBtn) {
       const card = favBtn.closest('.song-card');
@@ -968,6 +1034,16 @@ function wireEvents() {
   // mini thumb load
   dom.miniThumbImg.addEventListener('load', setMiniThumbFromSong);
 
+  // lyrics drawer
+  dom.playerLyricsBtn.addEventListener('click', () => {
+    if (!currentSong) {
+      showToast('곡을 누른 뒤 📄 가사를 볼 수 있어요');
+      return;
+    }
+    openLyrics(currentSong);
+  });
+  $$('[data-close-lyrics]').forEach((el) => el.addEventListener('click', closeLyricsModal));
+
   // install guide
   dom.installBtn.addEventListener('click', openInstallModal);
   $$('[data-close-install]').forEach((el) => el.addEventListener('click', closeInstallModal));
@@ -987,7 +1063,9 @@ function wireEvents() {
     }
   });
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !dom.installModal.hidden) closeInstallModal();
+    if (e.key !== 'Escape') return;
+    if (!dom.lyricsModal.hidden) closeLyricsModal();
+    else if (!dom.installModal.hidden) closeInstallModal();
   });
 
   // PWA install prompt
@@ -1049,6 +1127,16 @@ async function init() {
     dom.songList.innerHTML = '<div class="empty"><div class="empty-art" aria-hidden="true">😢</div><h3>잠시 문제가 생겼어요</h3><p>인터넷 연결을 확인한 뒤<br>새로고침해 주세요.</p></div>';
     return;
   }
+
+  try {
+    const lres = await fetch('./data/lyrics.json');
+    if (lres.ok) {
+      const ldata = await lres.json();
+      if (ldata && typeof ldata === 'object') {
+        lyricsByNum = new Map(Object.entries(ldata).map(([k, v]) => [Number(k), v]));
+      }
+    }
+  } catch (err) { /* 가사 데이터가 없어도 앱은 그대로 동작 */ }
 
   favorites = new Set(Array.from(favorites).filter((id) => songById.has(id)));
   saveFavorites();

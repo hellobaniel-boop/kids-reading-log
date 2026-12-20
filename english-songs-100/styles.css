@@ -327,6 +327,20 @@ body.dock-expanded .app{padding-bottom:calc(390px + var(--safe-b))}
   font-size:9.5px; font-weight:800; display:flex; align-items:center; letter-spacing:-.01em; margin-top:2px;
   border:1px solid var(--green-line); white-space:nowrap;
 }
+.now-side{display:flex; flex-direction:column; align-items:flex-end; gap:5px; flex-shrink:0}
+.now-side .now-badge{margin-top:2px}
+.lyrics-pill{
+  height:26px; padding:0 9px; border-radius:8px; border:1px solid var(--butter-line); background:var(--butter-soft);
+  color:var(--green); font-size:9.5px; font-weight:800; letter-spacing:-.01em; white-space:nowrap;
+  display:inline-flex; align-items:center; gap:3px; transition:transform .12s, background .18s;
+}
+.lyrics-pill:active{transform:scale(.95); background:var(--butter)}
+.lyrics-btn{
+  width:36px; height:36px; flex-shrink:0; border-radius:50%; border:1.5px solid transparent; background:transparent;
+  display:grid; place-items:center; padding:0; font-size:15px; line-height:1; transition:background .18s, border-color .18s, transform .12s;
+}
+.lyrics-btn:active{transform:scale(.9)}
+.lyrics-btn:hover{background:var(--butter-soft)}
 .transport{display:flex; align-items:center; justify-content:center; gap:22px; padding:6px 16px 13px}
 .trans-btn{
   border-radius:50%; display:grid; place-items:center; padding:0; transition:transform .12s, background .2s, opacity .2s;
@@ -404,6 +418,40 @@ body.dock-expanded .toast{bottom:calc(365px + var(--safe-b) + 10px)}
 .guide-card li::marker{color:var(--green); font-weight:800}
 .guide-tip{font-size:9.5px; color:var(--ink-3); margin:8px 0 0; padding-top:7px; border-top:1px dashed var(--line); word-break:keep-all}
 .done-btn{width:100%; height:44px; border-radius:14px; border:1.5px solid var(--green); background:var(--green); color:var(--cream); font-size:12.5px; font-weight:800; margin-top:4px}
+
+/* 📄 가사 drawer */
+.lyrics-sheet{
+  overflow:hidden; display:flex; flex-direction:column; height:min(86dvh, 760px);
+  padding:10px 18px calc(14px + var(--safe-b));
+}
+.lyrics-head{display:flex; align-items:center; gap:12px; padding-right:38px; flex-shrink:0}
+.lyrics-num{
+  width:46px; height:46px; border-radius:14px; background:var(--green); color:var(--butter);
+  font-size:15px; font-weight:800; letter-spacing:-.02em; display:grid; place-items:center; flex-shrink:0;
+  font-variant-numeric:tabular-nums; box-shadow:0 5px 14px rgba(30,61,46,.2);
+}
+.lyrics-headtext{min-width:0; flex:1}
+.lyrics-headtext h2{margin:0; font-size:16px; font-weight:800; color:var(--green); letter-spacing:-.03em; line-height:1.32; word-break:keep-all}
+.lyrics-en{font-size:10.5px; font-weight:600; color:var(--ink-3); margin-top:2px; line-height:1.35; word-break:break-word}
+.lyrics-meta{display:flex; flex-wrap:wrap; gap:4px; margin-top:6px}
+.lyrics-chip{
+  display:inline-flex; align-items:center; height:20px; padding:0 7px; border-radius:7px; background:var(--green-soft);
+  border:1px solid var(--green-line); color:var(--green); font-size:9px; font-weight:700; white-space:nowrap; letter-spacing:-.01em;
+}
+.lyrics-chip.is-star{background:var(--butter-soft); border-color:var(--butter-line); color:#7A5A00}
+.lyrics-body{
+  flex:1; min-height:0; overflow-y:auto; margin:13px 0 9px; padding:16px 16px 18px; border-radius:18px;
+  background:var(--paper); border:1.5px solid var(--line); -webkit-overflow-scrolling:touch; overscroll-behavior:contain;
+}
+.lyrics-text{
+  margin:0; font-size:15px; font-weight:500; line-height:1.82; color:var(--ink); letter-spacing:-.005em;
+  white-space:pre-line; word-break:break-word;
+}
+.lyrics-empty{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; min-height:100%; padding:8px 4px; text-align:center}
+.lyrics-empty-ico{width:52px; height:52px; border-radius:50%; background:var(--butter-soft); border:1px solid var(--butter-line); display:grid; place-items:center; font-size:24px}
+.lyrics-note{margin:0; font-size:12px; line-height:1.75; color:var(--ink-2); white-space:pre-line; word-break:keep-all}
+.lyrics-source{flex-shrink:0; padding:0 2px; font-size:9.5px; line-height:1.55; color:var(--ink-3); word-break:keep-all}
+.lyrics-source a{color:var(--green); font-weight:700; text-decoration:underline; text-underline-offset:2px; margin-left:6px; white-space:nowrap}
 
 /* desktop */
 @media (min-width:560px){

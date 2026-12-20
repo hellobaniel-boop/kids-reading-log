@@ -124,7 +124,10 @@
         <div id="playerTitleEn" class="now-en"></div>
         <div class="now-sub"><span id="playerChannel"></span><span id="playerQueueInfo"></span></div>
       </div>
-      <div id="playerModeBadge" class="now-badge">전체</div>
+      <div class="now-side">
+        <div id="playerModeBadge" class="now-badge">전체</div>
+        <button id="playerLyricsBtn" class="lyrics-pill" type="button" aria-label="지금 곡 가사 보기" aria-haspopup="dialog">📄 가사</button>
+      </div>
     </div>
     <div class="transport">
       <button id="prevBtn" class="trans-btn small" type="button" aria-label="이전 곡">
@@ -152,6 +155,25 @@
 </div>
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<!-- 📄 가사 보기 drawer -->
+<div id="lyricsModal" class="modal lyrics-modal" role="dialog" aria-modal="true" aria-labelledby="lyricsTitle" hidden>
+  <button class="modal-backdrop" type="button" data-close-lyrics aria-label="가사 닫기"></button>
+  <div class="modal-sheet lyrics-sheet">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <button id="closeLyrics" class="modal-close" type="button" aria-label="가사 닫기" data-close-lyrics>✕</button>
+    <div class="lyrics-head">
+      <div id="lyricsNum" class="lyrics-num">01</div>
+      <div class="lyrics-headtext">
+        <h2 id="lyricsTitle">가사</h2>
+        <div id="lyricsTitleEn" class="lyrics-en"></div>
+        <div id="lyricsMeta" class="lyrics-meta"></div>
+      </div>
+    </div>
+    <div id="lyricsBody" class="lyrics-body"></div>
+    <div id="lyricsSource" class="lyrics-source"></div>
+  </div>
+</div>
 
 <!-- 홈 화면 추가 안내 -->
 <div id="installModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="installTitle" hidden>

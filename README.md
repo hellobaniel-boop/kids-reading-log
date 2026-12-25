@@ -5,7 +5,7 @@
 | 탭 | 내용 |
 |---|---|
 | 📚 한글도서 | **추천 42권 + 무료 e북 13권** · 6~7세 / 초1~2 / 초3+ × 창작·전래 / 과학·지식 / 인물·사회 · 독후활동지 배지 13권 · 카드마다 **📖 전자책 검색**(경기도서관 도서명 검색 직링크) · **무료 e북 13권**(스토리위버 한국어 그림책 1:1 직링크 · 로그인 없이 3권까지, 그 뒤 무료 회원가입) · 무료 전자책 바로가기(두루책방·국립어린이청소년도서관·경기도서관) |
-| 🔤 영어도서 (AR) | **AR 60권** · AR 0점대 8 / 1점대 13 / 2점대 13 / 3점대 12 / **4점대 14** · BL·AR Quiz No.·IL·AR Pts · **무료 e북 15권**(Unite for Literacy 1:1 직링크, 가입 없이 바로 읽기 · 9권은 한국어 낭독) · Oxford Owl 바로가기 |
+| 🔤 영어도서 (AR) | **AR 60권** · AR 0점대 8 / 1점대 13 / 2점대 13 / 3점대 12 / **4점대 14** · BL·AR Quiz No.·IL·AR Pts · **무료 e북 15권**(Unite for Literacy 1:1 직링크, 가입 없이 바로 읽기 · 9권은 한국어 낭독) · **Oxford Owl 공식 ORT 무료 e북 라이브러리 카드**(OUP 공식 · 3~11세 · 무료 회원가입 후 열람 · 전권 아님, 구매 전 맛보기·레벨 확인용) |
 | ✍️ 내 독서록 | 별점·날짜·한 줄 소감, 직접 책 추가, 이번 달/누적/찜 통계, JSON 백업·복원 |
 
 ## 배포
@@ -40,7 +40,7 @@ python3 make_icons.py   # 아이콘 다시 만들기 (필요할 때만, 원본 �
 
 아이콘은 `downloads/reading_icon_1_books.png`(책 세 권 + 연필 + 별 아트)에서 만듭니다. `make_icons.py` 가 크림 타일의 테두리·둥근 모서리를 지워 풀블리드 정사각형으로 다듬은 뒤 192 / 512 / 180 / maskable-512 로 저장합니다.
 
-`index.html` 이나 `sw.js` 를 고쳐 이미 설치된 앱에 바로 반영하려면 `sw.js` 의 `CACHE` 버전을 올립니다(현재 `twoai-reading-v4`).
+`index.html` 이나 `sw.js` 를 고쳐 이미 설치된 앱에 바로 반영하려면 `sw.js` 의 `CACHE` 버전을 올립니다(현재 `twoai-reading-v6`, 2026-12-25 Oxford Owl ORT 카드 v6).
 
 ## 검증 기록
 
@@ -71,7 +71,7 @@ python3 make_icons.py   # 아이콘 다시 만들기 (필요할 때만, 원본 �
     이 15권은 AR에 등록되지 않은 책이라 AR 지수·퀴즈번호를 적지 않고 `무료 e북`·`입문/초급` 배지로만 구분했습니다.
   - 경기도서관 전자책 카드별 검색 `https://ebook.library.kr/search?keyword={책 제목}&searchType=title` —
     도서명 검색 결과 화면이 바로 열리는 것을 확인했습니다(대출은 무료 가입 + 경기도민 인증 필요).
-  - Oxford Owl Free eBook Library `https://www.oxfordowl.co.uk/for-home/library-page` — 3~11세, 무료 회원가입/로그인 후 열람(ORT 포함).
+  - Oxford Owl Free eBook Library `https://www.oxfordowl.co.uk/library-page?age_group=&book_type=&level=&level_select=&query=&series=Oxford+Reading+Tree&type=book&view=image` — 옥스퍼드 대학교 출판부(OUP) 공식 무료 eBook 라이브러리, 3~11세, 태블릿 친화적, 무료 회원가입/로그인 후 열람(전권은 아니므로 구매 전 맛보기·레벨 확인용). 2026-12-25 직링크로 카드 갱신.
   - 저작권상 각 사이트 콘텐츠를 복제해 넣지 않고 공식 페이지로만 연결합니다.
 - **독후활동지**: 예스24 독서지도안(`yes24.com/Mall/School/ReadingGuidance`)에서 책별 제공 여부와
   학년 구분을 확인해 배지로 표시했습니다. PDF를 복제해 넣지 않고 해당 페이지로 링크만 겁니다.

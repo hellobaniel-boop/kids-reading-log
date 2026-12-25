@@ -115,6 +115,23 @@ a{color:inherit}
 .ebook.wide{grid-column:1/-1; background:linear-gradient(120deg,#F7FAF4,#F3E3CE); border-color:rgba(140,98,57,.22); color:var(--wood-deep); font-size:12px}
 .ebook.wide:active{background:var(--wood-soft)}
 .ebook-note{margin:7px 0 0; font-size:10.8px; color:var(--ink-mute); font-weight:600; line-height:1.55}
+.ebooks.stack{grid-template-columns:1fr; gap:7px}
+/* Oxford Owl 공식 ORT 무료 e북 라이브러리 (브랜드 #1E3D2E · #FCF6E8 · #F6DA7F) */
+.ebook.owl{
+  display:block; background:linear-gradient(135deg,#FCF6E8 0%,#FCF6E8 55%,#F9EFCF 100%);
+  border:1.5px solid #1E3D2E; border-radius:14px; padding:12px 13px 12px;
+  color:#1E3D2E; font-size:12px; letter-spacing:-.02em; line-height:1.5;
+  box-shadow:0 4px 12px rgba(30,61,46,.08);
+}
+.ebook.owl:active{transform:scale(.99); background:#F8F0DB}
+.owl-top{display:flex; align-items:center; justify-content:space-between; gap:6px; margin-bottom:8px}
+.owl-badge{display:inline-block; background:#F6DA7F; color:#1E3D2E; font-size:10.4px; font-weight:800; padding:3px 9px; border-radius:999px; white-space:nowrap; line-height:1.5}
+.owl-age{font-size:10.4px; font-weight:800; color:#4F6B4E; white-space:nowrap}
+.owl-title{display:block; font-size:14.6px; font-weight:800; line-height:1.36; letter-spacing:-.03em; color:#1E3D2E}
+.owl-title small{display:block; margin-top:2px; font-size:11.8px; font-weight:800; color:#1E3D2E; opacity:.86}
+.owl-sub{display:block; margin-top:6px; font-size:11px; font-weight:600; line-height:1.58; color:#55665A; word-break:keep-all}
+.owl-cta{display:flex; align-items:center; justify-content:center; gap:6px; margin-top:10px; background:#1E3D2E; color:#FCF6E8; border-radius:10px; padding:9px 10px; font-size:12.2px; font-weight:800; letter-spacing:-.02em}
+.owl-cta .ar{font-size:10px; opacity:.85}
 
 /* 카드 안 전자책 검색 */
 .eklink{
@@ -371,16 +388,21 @@ a{color:inherit}
   <section id="view-en" class="hidden">
     <div class="th">
       <h2><span class="em">🔤</span><span class="num">영어도서</span> · AR 지수</h2>
-      <p>AR 0점대부터 4점대 60권 + 가입 없이 바로 읽는 무료 e북 15권. 퀴즈번호를 눌러 복사하면 AR에서 바로 찾을 수 있어요.</p>
+      <p>AR 0점대부터 4점대 60권 + 가입 없이 바로 읽는 무료 e북 15권 + Oxford Owl 공식 ORT 무료 e북. 퀴즈번호를 눌러 복사하면 AR에서 바로 찾을 수 있어요.</p>
       <p style="margin-top:5px; font-size:11.4px; line-height:1.55">BL=난이도 · LG=유아~초1 · MG=초등중학년 · 점=AR 포인트<br>‘AR에서 보기’는 처음 한 번 Parent/Student를 고르면 열려요.</p>
       <a class="guide-link" href="https://www.arbookfind.com" target="_blank" rel="noopener">
         🔎 AR BookFinder에서 직접 확인하기 <span class="ar">↗</span>
       </a>
-      <div class="ebooks">
+      <div class="ebooks stack">
+        <a class="ebook owl" href="https://www.oxfordowl.co.uk/library-page?age_group=&amp;book_type=&amp;level=&amp;level_select=&amp;query=&amp;series=Oxford+Reading+Tree&amp;type=book&amp;view=image" target="_blank" rel="noopener" id="eb-owl" aria-label="Oxford Owl 공식 ORT 무료 e북 라이브러리 새 창으로 열기">
+          <span class="owl-top"><span class="owl-badge">OUP 공식 · 무료</span><span class="owl-age">3~11세 · 태블릿 OK</span></span>
+          <span class="owl-title">🦉 Oxford Owl <small>Oxford Reading Tree 무료 e북 라이브러리</small></span>
+          <span class="owl-sub">옥스퍼드 대학교 출판부(OUP) 공식 eBook 라이브러리예요. 태블릿에서도 편하게 보고, <b>무료 회원가입</b> 후 열람할 수 있어요. 전권은 아니라 구매 전 맛보기·레벨 확인용으로 좋아요.</span>
+          <span class="owl-cta">ORT 무료 e북 보러가기 <span class="ar">↗</span></span>
+        </a>
         <a class="ebook" href="https://www.uniteforliteracy.com/" target="_blank" rel="noopener" id="eb-unite">📘 Unite for Literacy<br>무료 e북(무가입) <span class="ar">↗</span></a>
-        <a class="ebook" href="https://www.oxfordowl.co.uk/for-home/library-page" target="_blank" rel="noopener" id="eb-owl">🦉 Oxford Owl<br>무료 e북(ORT) <span class="ar">↗</span></a>
       </div>
-      <p class="ebook-note">‘무료 e북’ 칩을 고르면 15권이 나와요. 카드의 <b>📘 무료 e북 바로 읽기</b>를 누르면 가입 없이 책이 열리고, 9권은 한국어 낭독도 고를 수 있어요. (Oxford Owl은 무료 회원가입 후)</p>
+      <p class="ebook-note">‘무료 e북’ 칩을 고르면 15권이 나와요. 카드의 <b>📘 무료 e북 바로 읽기</b>를 누르면 가입 없이 책이 열리고, 9권은 한국어 낭독도 고를 수 있어요. 위 Oxford Owl은 무료 회원가입 후 볼 수 있어요.</p>
     </div>
     <div class="tools">
       <div class="chips" id="band-chips"></div>

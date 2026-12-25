@@ -137,8 +137,11 @@ def main():
         ok("영어도서 e북 링크 2개", len(en_ebooks) == 2, en_ebooks)
         ok("Unite for Literacy 링크",
            any("Unite for Literacy" in s and "https://www.uniteforliteracy.com/|_blank" in s for s in en_ebooks), en_ebooks)
-        ok("Oxford Owl 링크",
-           any("Oxford Owl" in s and "https://www.oxfordowl.co.uk/for-home/library-page|_blank" in s for s in en_ebooks), en_ebooks)
+        ok("Oxford Owl 공식 ORT 라이브러리 직링크",
+           any("Oxford Owl" in s and "https://www.oxfordowl.co.uk/library-page?" in s and "series=Oxford+Reading+Tree" in s and "type=book" in s and s.endswith("|_blank") for s in en_ebooks), en_ebooks)
+        ok("Oxford Owl 카드 안내 사실 문구",
+           all(t in page.locator("#eb-owl").inner_text() for t in ["OUP 공식", "3~11세", "무료 회원가입", "전권은 아니라"]),
+           page.locator("#eb-owl").inner_text())
 
         page.evaluate("window.scrollTo(0,0)")
         page.wait_for_timeout(200)
